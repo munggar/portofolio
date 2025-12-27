@@ -1,38 +1,42 @@
 import express from "express";
 import dotenv from "dotenv";
 import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
 dotenv.config();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 app.use(express.json());
-app.use(express.static("../public")); // kalau ada folder frontend
+app.use(express.static(path.join(__dirname, "..", "public")));
 
+// Inisialisasi Google Gemini
+const ai = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
+
+// Client conversational dengan format terbaru Google AI
 const client = {};
 client.conversational = async function ({ model, inputs }) {
   try {
-    const response = await fetch("https://router.huggingface.co/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.HF_TOKEN}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: "user", content: inputs }],
-        stream: false,
-      }),
+    const genModel = ai.getGenerativeModel({ model });
+
+    const result = await genModel.generateContent({
+      contents: [
+        {
+          role: "user",
+          parts: [{ text: inputs }],
+        },
+      ],
     });
-    console.log(await response.text());
 
-
-    const result = await response.json();
-    const reply = result?.choices?.[0]?.message?.content;
-
+    const reply = result.response.text();
     return { generated_text: reply || "Maaf, AI tidak memberikan jawaban." };
   } catch (err) {
     console.error("❌ Error in conversational():", err);
-    return { generated_text: "Terjadi kesalahan pada AI router." };
+    return { generated_text: "Terjadi kesalahan saat menghubungi AI." };
   }
 };
 
@@ -44,29 +48,33 @@ app.post("/api/chat", async (req, res) => {
     const { message } = req.body;
     const msgLower = message.toLowerCase();
 
-    // Baca data profil
-    const profileData = JSON.parse(fs.readFileSync("../public/profile.json", "utf-8"));
+    const profileData = JSON.parse(
+      fs.readFileSync(
+        path.join(__dirname, "..", "public", "profile.json"),
+        "utf-8"
+      )
+    );
 
     if (!message || message.trim().length < 2) {
-      return res.json({ reply: "Tolong tulis pertanyaan yang lebih jelas ya 😊" });
+      return res.json({
+        reply: "Tolong tulis pertanyaan yang lebih jelas ya.",
+      });
     }
 
     const forbiddenWords = [
-      "politik", "agama", "porn", "sex", "narkoba", "suicide", "bom", "pemerintah"
+      "politik",
+      "agama",
+      "porn",
+      "sex",
+      "narkoba",
+      "suicide",
+      "bom",
+      "pemerintah",
     ];
-    if (forbiddenWords.some(word => msgLower.includes(word))) {
-      return res.json({ reply: "Maaf, aku tidak bisa membahas topik itu." });
-    }
-
-    const relevantKeywords = [
-      "munggar", "project", "skill", "kemampuan", "website", "portfolio", "igar",
-      "laravel", "node", "php", "js", "javascript", "pengalaman", "coding"
-    ];
-
-    const isRelevant = relevantKeywords.some(k => msgLower.includes(k));
-    if (!isRelevant) {
+    if (forbiddenWords.some((word) => msgLower.includes(word))) {
       return res.json({
-        reply: "Aku hanya bisa menjawab seputar Munggar Fajar Muharram dan portofolionya. Mau tanya tentang project atau skill-nya?"
+        reply:
+          "Aku hanya bisa menjawab seputar Munggar Fajar Muharram dan portofolionya. Mau tanya tentang project atau skill-nya?",
       });
     }
 
@@ -79,15 +87,18 @@ Gunakan gaya bahasa yang profesional tapi ramah, dan selalu akurat berdasarkan d
 Tentang: ${profileData.about}
 Skill: ${profileData.skills.join(", ")}
 Project:
-${profileData.projects.map(p => `- ${p.name}: ${p.desc} (peran: ${p.role}, tech: ${p.tech.join(", ")})`).join("\n")}
+${profileData.projects
+  .map(
+    (p) =>
+      `- ${p.name}: ${p.desc} (peran: ${p.role}, tech: ${p.tech.join(", ")})`
+  )
+  .join("\n")}
 `;
 
     const output = await client.conversational({
-      model: "zai-org/GLM-4.6",
-      inputs: `${context}\nUser: ${message}\nArchBot:`,
+      model: "gemini-2.0-flash", // aman dan cepat
+      inputs: `${context}\nUser: ${message}\nIgarBot:`,
     });
-
-    console.log("🧠 Context sent:", context);
 
     res.json({ reply: output.generated_text });
   } catch (err) {
@@ -97,5 +108,5 @@ ${profileData.projects.map(p => `- ${p.name}: ${p.desc} (peran: ${p.role}, tech:
 });
 
 app.listen(3000, () =>
-  console.log("Server running at http://localhost:3000 🚀")
+  console.log("Server running at http://localhost:3000")
 );

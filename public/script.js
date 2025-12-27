@@ -369,11 +369,9 @@ const swiper = new Swiper('.swiper', {
     }
 });
 
-// Mobile nav toggle with accessibility
 const mobileBtn = document.getElementById("mobileBtn");
 const navLinksMobile = document.getElementById("navLinksMobile");
 
-// State untuk mencegah multiple clicks
 let isAnimating = false;
 
 function toggleMenu() {
@@ -391,14 +389,10 @@ console.log("Is active:", isActive);
 function openMenu() {
   isAnimating = true;
   
-  // Reset state dulu
   navLinksMobile.classList.remove("closed");
   navLinksMobile.style.transition = 'none';
-  
-  // Force reflow
   navLinksMobile.offsetHeight;
   
-  // Enable transition dan apply active state
   navLinksMobile.style.transition = '';
   navLinksMobile.classList.add("active");
   
@@ -414,8 +408,6 @@ function openMenu() {
 
 function closeMenu() {
   isAnimating = true;
-  
-  // Trigger animasi close dengan menambahkan closed class
   navLinksMobile.classList.add("closed");
   navLinksMobile.setAttribute("aria-hidden", "true");
   mobileBtn.setAttribute("aria-expanded", "false");
@@ -446,7 +438,7 @@ document.addEventListener('click', (e) => {
   if (isActive && !navLinksMobile.contains(e.target) && !mobileBtn.contains(e.target)) {
     closeMenu();
   }
-});
+}); 
 
 // Tutup menu dengan ESC
 document.addEventListener('keydown', (e) => {

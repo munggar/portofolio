@@ -57,9 +57,10 @@ body {
   line-height: 1.6;
   transition: background 0.4s ease, color 0.4s ease;
   /* cursor: none; */
+  overflow-x: hidden;
 }
 
-body .no-scroll {
+.no-scroll {
   overflow: hidden;
 }
 
