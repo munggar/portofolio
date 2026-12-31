@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" role="img" aria-labelledby="title desc">
+  <title id="title">Profile photo placeholder</title>
+  <desc id="desc">A minimal human silhouette on a warm dark background, intended to be replaced with a portrait photograph.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#382416"/>
+      <stop offset="1" stop-color="#100904"/>
+    </linearGradient>
+    <linearGradient id="figure" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffedd7" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#6c5f51" stop-opacity=".65"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="38%" r="52%">
+      <stop offset="0" stop-color="#6c5f51" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#100904" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="860" fill="url(#bg)"/>
+  <rect width="720" height="860" fill="url(#halo)"/>
+  <circle cx="360" cy="318" r="160" fill="none" stroke="#6c5f51" stroke-width="1.5" stroke-dasharray="5 10" opacity=".7"/>
+  <circle cx="360" cy="318" r="198" fill="none" stroke="#40372e" stroke-width="1.5" opacity=".8"/>
+  <path d="M360 184c-77 0-137 65-137 151 0 76 47 131 137 131s137-55 137-131c0-86-60-151-137-151Z" fill="url(#figure)" opacity=".9"/>
+  <path d="M92 860c17-160 101-267 268-267s251 107 268 267H92Z" fill="url(#figure)" opacity=".84"/>
+  <path d="M242 596c33 32 73 49 118 49s85-17 118-49" fill="none" stroke="#100904" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M360 88v48M360 724v48M76 430h48M596 430h48" stroke="#ffedd7" stroke-opacity=".42" stroke-width="1"/>
+  <path d="M350 430h20M360 420v20" stroke="#100904" stroke-opacity=".48" stroke-width="1"/>
+  <text x="360" y="812" fill="#ffedd7" fill-opacity=".56" font-family="Arial, sans-serif" font-size="13" letter-spacing="4" text-anchor="middle">YOUR PORTRAIT GOES HERE</text>
+</svg>
