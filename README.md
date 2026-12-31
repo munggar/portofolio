@@ -1,23 +1,19 @@
 # Munggar Fajar Muharram — Portfolio
 
-Personal portfolio website for Munggar Fajar Muharram.
+Personal portfolio built with a darkroom editorial visual system based on `DESIGN.md`.
 
 ## Stack
 - HTML
 - CSS
 - Vanilla JavaScript
 
-## Run locally
-Open index.html in a browser, or serve this folder with any static HTTP server.
-
 ## Replace the profile silhouette
-1. Add your portrait image to the assets folder, for example assets/munggar-photo.jpg.
-2. Open index.html and find the image element that currently references assets/profile-placeholder.svg.
-3. Change its src to assets/munggar-photo.jpg.
-4. Keep the image in portrait orientation for the best crop.
+Replace `public/images/profile-placeholder.svg` with your personal portrait (for example `public/images/munggar-photo.jpg`), then change the image source in `public/index.html` to `images/munggar-photo.jpg`.
 
-## Content source
-Professional profile, skills, projects, experience, education, achievements, certifications, and language proficiency are based on the supplied CV. The visual direction follows DESIGN.md.
+A 3:4 portrait image is recommended.
+
+## Run locally
+Open `public/index.html` with a static server or Live Server.
 
 ## Deployment
-The site is a static website and can be deployed directly to Vercel from the repository root.
+The Vercel project root is configured to `public`, so the deployed website is served from the updated files inside that directory.
