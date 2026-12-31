@@ -488,3 +488,92 @@ body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button 
 @media (prefers-reduced-motion: reduce) {
   .menu-backdrop { transition: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+
+/* Full-viewport mobile navigation veil: cinematic blur behind the menu. */
+@media (max-width: 720px) {
+  body.menu-open {
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+  }
+  body.menu-open main,
+  body.menu-open .site-footer {
+    filter: blur(7px) brightness(.42) saturate(.68);
+    transform: scale(.985);
+    transform-origin: center top;
+    transition: filter .36s ease, transform .42s cubic-bezier(.2,.75,.25,1);
+    pointer-events: none;
+    user-select: none;
+  }
+  body:not(.menu-open) main,
+  body:not(.menu-open) .site-footer {
+    filter: blur(0) brightness(1) saturate(1);
+    transform: scale(1);
+    transition: filter .36s ease, transform .42s cubic-bezier(.2,.75,.25,1);
+  }
+  .menu-backdrop {
+    position: fixed;
+    z-index: 95;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 12% 18%, rgba(220,80,0,.23), transparent 38%),
+      radial-gradient(ellipse at 88% 82%, rgba(108,75,48,.2), transparent 44%),
+      linear-gradient(135deg, rgba(10,6,3,.72), rgba(18,10,5,.82) 52%, rgba(5,4,3,.88));
+    backdrop-filter: blur(22px) brightness(.62) saturate(.78);
+    -webkit-backdrop-filter: blur(22px) brightness(.62) saturate(.78);
+    transition: opacity .36s ease, visibility .36s ease;
+  }
+  .menu-backdrop.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .site-header { z-index: 110; }
+  .site-header:has(.site-nav.is-open) {
+    background: rgba(16,9,4,.42);
+    border-bottom-color: rgba(255,237,215,.16);
+    backdrop-filter: blur(22px) saturate(.8);
+    -webkit-backdrop-filter: blur(22px) saturate(.8);
+  }
+  .site-nav {
+    z-index: 120;
+    top: 66px;
+    max-height: calc(100dvh - 66px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    background:
+      linear-gradient(145deg, rgba(28,17,10,.88), rgba(12,8,5,.94));
+    backdrop-filter: blur(24px) saturate(.82);
+    -webkit-backdrop-filter: blur(24px) saturate(.82);
+    border-bottom: 1px solid rgba(255,237,215,.2);
+    box-shadow: 0 28px 70px rgba(0,0,0,.48), inset 0 1px rgba(255,237,215,.06);
+  }
+  .site-nav .nav-link {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: .16em;
+  }
+  .menu-toggle { position: relative; z-index: 121; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @media (max-width: 720px) {
+    body.menu-open main, body.menu-open .site-footer,
+    body:not(.menu-open) main, body:not(.menu-open) .site-footer {
+      transition: none;
+    }
+    .menu-backdrop { transition: none; }
+  }
+}
