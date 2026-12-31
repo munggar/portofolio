@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" role="img" aria-labelledby="title desc">
+<title id="title">Profile photo placeholder</title>
+<desc id="desc">A human silhouette in warm cream tones on a walnut background, ready to be replaced with a personal portrait.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#382416"/><stop offset="1" stop-color="#100904"/></linearGradient>
+  <radialGradient id="light" cx=".5" cy=".33" r=".63"><stop offset="0" stop-color="#6c5f51" stop-opacity=".6"/><stop offset="1" stop-color="#100904" stop-opacity="0"/></radialGradient>
+  <linearGradient id="silhouette" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#ffedd7"/><stop offset="1" stop-color="#6c5f51"/></linearGradient>
+</defs>
+<rect width="720" height="960" fill="url(#bg)"/><rect width="720" height="960" fill="url(#light)"/>
+<circle cx="360" cy="340" r="205" fill="none" stroke="#6c5f51" stroke-width="1.5" stroke-dasharray="4 11" opacity=".9"/>
+<circle cx="360" cy="340" r="245" fill="none" stroke="#40372e" stroke-width="1.5"/>
+<path d="M360 184c-84 0-148 70-148 164 0 87 54 149 148 149s148-62 148-149c0-94-64-164-148-164Z" fill="url(#silhouette)" opacity=".94"/>
+<path d="M75 960c19-180 112-307 285-307s266 127 285 307H75Z" fill="url(#silhouette)" opacity=".88"/>
+<path d="M245 678c33 35 72 54 115 54s82-19 115-54" fill="none" stroke="#100904" stroke-opacity=".24" stroke-width="2"/>
+<path d="M360 58v68M360 834v68M62 480h68M590 480h68" stroke="#ffedd7" stroke-opacity=".42" stroke-width="1"/>
+<path d="M350 340h20M360 330v20" stroke="#100904" stroke-opacity=".48" stroke-width="1"/>
+<text x="360" y="913" fill="#ffedd7" fill-opacity=".5" font-family="Arial,sans-serif" font-size="13" letter-spacing="4" text-anchor="middle">REPLACE WITH YOUR PORTRAIT</text>
+</svg>
