@@ -3,7 +3,6 @@
 
   const header = document.getElementById("site-header");
   const menuToggle = document.getElementById("menu-toggle");
-  const nav = document.getElementById("site-nav");
   const menuBackdrop = document.getElementById("menu-backdrop");
   const navLinks = [...document.querySelectorAll(".nav-link")];
   const year = document.getElementById("year");
@@ -72,40 +71,33 @@
   updateProgress();
   window.addEventListener("scroll", updateProgress, { passive: true });
 
-  const closeMenu = () => {
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation");
-    nav?.classList.remove("is-open");
-    menuBackdrop?.classList.remove("is-visible");
-    document.body.classList.remove("menu-open");
-    if (window.__portfolioLenis) window.__portfolioLenis.start();
+  const mobile = window.matchMedia("(max-width: 720px)");
+  const pageContent = document.querySelectorAll(".skip-link, main, .site-footer");
+  const menuIsOpen = () => menuToggle?.getAttribute("aria-expanded") === "true";
+  const setMenuOpen = (open) => {
+    if (!menuToggle || open === menuIsOpen()) return;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    document.documentElement.classList.toggle("menu-open", open);
+    pageContent.forEach((element) => { element.inert = open; });
+    if (open) window.__portfolioLenis?.stop();
+    else window.__portfolioLenis?.start();
   };
 
-  // Escape closes the mobile menu; the backdrop remains a full-screen close target.
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
-      closeMenu();
-      menuToggle.focus();
-    }
-  });
+  const closeMenu = () => setMenuOpen(false);
+  const dismissMenu = () => {
+    closeMenu();
+    menuToggle?.focus({ preventScroll: true });
+  };
 
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-    nav?.classList.toggle("is-open", !isOpen);
-    menuBackdrop?.classList.toggle("is-visible", !isOpen);
-    document.body.classList.toggle("menu-open", !isOpen);
-    if (window.__portfolioLenis) isOpen ? window.__portfolioLenis.start() : window.__portfolioLenis.stop();
-  });
-  menuBackdrop?.addEventListener("click", closeMenu);
+  menuToggle?.addEventListener("click", () => setMenuOpen(!menuIsOpen()));
+  menuBackdrop?.addEventListener("click", dismissMenu);
+  header?.querySelector(".brand")?.addEventListener("click", closeMenu);
   navLinks.forEach((link) => link.addEventListener("click", closeMenu));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && menuIsOpen()) dismissMenu();
   });
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 720) closeMenu();
-  });
+  mobile.addEventListener("change", closeMenu);
 
   const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
   updateHeader();
