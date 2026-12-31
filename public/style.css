@@ -514,7 +514,8 @@ body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button 
   }
   .menu-backdrop {
     position: fixed;
-    z-index: 95;
+    z-index: 90;
+    display: block;
     inset: -2px;
     width: calc(100% + 4px);
     height: calc(100% + 4px);
