@@ -1,314 +1,306 @@
 (() => {
-  const header = document.getElementById("site-header");
-  const toggle = document.getElementById("menu-toggle");
-  const nav = document.getElementById("site-nav");
-  const links = [...document.querySelectorAll(".nav-link")];
-  const year = document.getElementById("year");
-  const sections = [...document.querySelectorAll("main > section[id]")];
+  "use strict";
+
+  const stack = document.getElementById("book-stack");
+  const viewport = document.getElementById("book-viewport");
+  const pages = [...document.querySelectorAll(".book-page")];
+  const chapterLinks = [...document.querySelectorAll(".chapter-link")];
+  const previousButton = document.getElementById("previous-page");
+  const nextButton = document.getElementById("next-page");
+  const pageNumber = document.getElementById("page-number");
+  const pageTotal = document.getElementById("page-total");
+  const progressFill = document.getElementById("page-progress-fill");
+  const status = document.getElementById("screen-reader-status");
+  const hardware = document.getElementById("binder-hardware");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let lenis = null;
-  let activeTurn = null;
-  let activeTurnNode = null;
+  const gsap = window.gsap || null;
+  const holePositions = [14, 28.4, 42.8, 57.2, 71.6, 86];
+  let activePage = Math.max(0, pages.findIndex((page) => page.classList.contains("is-active")));
+  let animating = false;
+  let wheelDistance = 0;
+  let wheelResetTimer = null;
+  let touchStart = null;
 
-  if (year) year.textContent = String(new Date().getFullYear());
+  if (!pages.length || !stack || !viewport) return;
 
-  const closeMenu = () => {
-    toggle?.setAttribute("aria-expanded", "false");
-    nav?.classList.remove("is-open");
-    document.body.classList.remove("menu-open");
-    if (lenis) lenis.start();
-  };
+  if (pageTotal) pageTotal.textContent = String(pages.length).padStart(2, "0");
 
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    nav?.classList.toggle("is-open", !open);
-    document.body.classList.toggle("menu-open", !open);
-    if (lenis) open ? lenis.start() : lenis.stop();
-  });
-  links.forEach((link) => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
-  });
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 640) closeMenu();
-  });
-
-  const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 20);
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-
-  const gsap = window.gsap;
-  const ScrollTrigger = window.ScrollTrigger;
-
-  if (!gsap || !ScrollTrigger || reducedMotion) {
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          links.forEach((link) => link.classList.toggle("is-active", link.hash === "#" + entry.target.id));
-        });
-      }, { rootMargin: "-35% 0px -55% 0px" });
-      sections.forEach((section) => observer.observe(section));
-    }
-    return;
-  }
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  // One RAF source for both Lenis and ScrollTrigger keeps their positions in sync.
-  if (window.Lenis) {
-    try {
-      lenis = new window.Lenis({
-        autoRaf: false,
-        anchors: true,
-        allowNestedScroll: true,
-        duration: 1.05,
-        smoothWheel: true,
-        wheelMultiplier: 0.9,
-        touchMultiplier: 1.15,
-        stopInertiaOnNavigate: true
+  // The holes are cut into every sheet; the steel rings sit above the paper stack.
+  pages.forEach((page) => {
+    const paper = page.querySelector(".sheet-paper");
+    if (!paper) return;
+    holePositions.forEach((position) => {
+      ["left", "right"].forEach((side) => {
+        const hole = document.createElement("span");
+        hole.className = "paper-hole " + side;
+        hole.style.setProperty("--hole-y", position + "%");
+        hole.setAttribute("aria-hidden", "true");
+        paper.appendChild(hole);
       });
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
-    } catch (error) {
-      console.warn("Lenis could not initialize; native scrolling remains active.", error);
-      lenis = null;
-    }
+    });
+  });
+
+  if (hardware) {
+    holePositions.forEach((position) => {
+      const ring = document.createElement("span");
+      ring.className = "binder-ring";
+      ring.style.top = position + "%";
+      hardware.appendChild(ring);
+    });
   }
+
+  const updateInterface = () => {
+    if (pageNumber) pageNumber.textContent = String(activePage + 1).padStart(2, "0");
+    if (progressFill) {
+      progressFill.style.transform = "scaleX(" + ((activePage + 1) / pages.length) + ")";
+    }
+    if (previousButton) previousButton.disabled = activePage === 0 || animating;
+    if (nextButton) nextButton.disabled = activePage === pages.length - 1 || animating;
+
+    let activeChapter = 0;
+    chapterLinks.forEach((link) => {
+      const target = Number(link.dataset.page || 0);
+      if (target <= activePage && target >= Number(chapterLinks[activeChapter]?.dataset.page || 0)) {
+        activeChapter = chapterLinks.indexOf(link);
+      }
+    });
+    chapterLinks.forEach((link, index) => link.classList.toggle("is-active", index === activeChapter));
+  };
 
   const splitWords = (element) => {
     if (element.dataset.wordsReady === "true") {
       return [...element.querySelectorAll(".word-inner")];
     }
+
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     while (walker.nextNode()) {
       if (walker.currentNode.nodeValue.trim()) textNodes.push(walker.currentNode);
     }
+
     textNodes.forEach((node) => {
       const fragment = document.createDocumentFragment();
       const tokens = node.nodeValue.match(/\s+|\S+/g) || [];
       tokens.forEach((token) => {
         if (/^\s+$/.test(token)) {
           fragment.appendChild(document.createTextNode(token));
-        } else {
-          const mask = document.createElement("span");
-          const word = document.createElement("span");
-          mask.className = "word-mask";
-          word.className = "word-inner";
-          word.textContent = token;
-          mask.appendChild(word);
-          fragment.appendChild(mask);
+          return;
         }
+        const mask = document.createElement("span");
+        const word = document.createElement("span");
+        mask.className = "word-mask";
+        word.className = "word-inner";
+        word.textContent = token;
+        mask.appendChild(word);
+        fragment.appendChild(mask);
       });
       node.parentNode.replaceChild(fragment, node);
     });
+
     element.dataset.wordsReady = "true";
     return [...element.querySelectorAll(".word-inner")];
   };
 
-  const revealHeading = (heading, isHero = false) => {
-    const words = splitWords(heading);
-    if (!words.length) return;
-    gsap.set(words, { yPercent: 118, rotationZ: 2.5, autoAlpha: 0 });
-    gsap.to(words, {
-      yPercent: 0,
-      rotationZ: 0,
-      autoAlpha: 1,
-      duration: 0.82,
-      stagger: { each: 0.065, from: "start" },
-      ease: "power4.out",
-      delay: isHero ? 0.2 : 0,
-      scrollTrigger: isHero ? undefined : {
-        trigger: heading,
-        start: "top 88%",
-        toggleActions: "play none none reverse"
-      }
-    });
-  };
+  const revealPage = (page) => {
+    if (!gsap || reducedMotion) return;
 
-  // Main and card titles are split into individual words without changing their copy.
-  const headings = [...document.querySelectorAll("main h1, main h2, main h3")];
-  headings.forEach((heading) => revealHeading(heading, heading.classList.contains("hero-name")));
-
-  // Staggered chapter content and list rows.
-  const motionGroups = [
-    ".expertise-item",
-    ".project",
-    ".journey-entry",
-    ".recognition-entry",
-    ".education-entry",
-    ".certification-entry",
-    ".contact-links > *"
-  ];
-  motionGroups.forEach((selector) => {
-    gsap.utils.toArray(selector).forEach((item) => {
-      gsap.fromTo(item,
-        { autoAlpha: 0, y: 24, rotateX: 2, transformPerspective: 1100 },
+    const headings = [...page.querySelectorAll(".reveal-title")];
+    headings.forEach((heading) => {
+      const words = splitWords(heading);
+      if (!words.length) return;
+      gsap.fromTo(words,
+        { yPercent: 112, autoAlpha: 0, rotateZ: 2 },
         {
-          autoAlpha: 1, y: 0, rotateX: 0,
-          duration: 0.72, ease: "power3.out",
-          scrollTrigger: {
-            trigger: item,
-            start: "top 92%",
-            toggleActions: "play none none reverse"
-          }
+          yPercent: 0,
+          autoAlpha: 1,
+          rotateZ: 0,
+          duration: .72,
+          stagger: .045,
+          ease: "power4.out",
+          overwrite: true
         }
       );
     });
-  });
 
-  // The page leaf that turns at every chapter boundary.
-  const escapeHTML = (value) => value.replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]);
+    const rows = [...page.querySelectorAll(
+      ".skill-row, .timeline-item, .award-row, .cert-row, .education-row, .contact-details > a, .project-aside-mark, .stat-strip > div"
+    )];
+    if (rows.length) {
+      gsap.fromTo(rows,
+        { y: 15, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: .48,
+          stagger: .055,
+          delay: .12,
+          ease: "power2.out",
+          overwrite: true
+        }
+      );
+    }
+  };
 
-  const turnPage = (section, index, direction = 1) => {
-    if (activeTurn) activeTurn.kill();
-    if (activeTurnNode) activeTurnNode.remove();
+  const setActivePage = (index) => {
+    pages.forEach((page, pageIndex) => {
+      const isActive = pageIndex === index;
+      page.hidden = !isActive;
+      page.classList.toggle("is-active", isActive);
+      page.setAttribute("aria-hidden", String(!isActive));
+    });
+    activePage = index;
+    const title = pages[index].dataset.title || ("Page " + (index + 1));
+    if (status) status.textContent = "Page " + (index + 1) + " of " + pages.length + ": " + title;
+    revealPage(pages[index]);
+    updateInterface();
+  };
 
-    const title = (section.querySelector("h1, h2")?.innerText || "FIELD NOTES")
-      .replace(/\s+/g, " ").trim();
-    const number = String(index + 1).padStart(2, "0");
-    const total = String(sections.length).padStart(2, "0");
-    const overlay = document.createElement("div");
-    overlay.className = "page-turn-overlay";
-    overlay.setAttribute("aria-hidden", "true");
-    overlay.innerHTML = `
-      <div class="page-turn-sheet">
-        <div class="page-turn-face page-turn-front">
-          <div class="turn-top"><span>MF. / PORTFOLIO</span><span>${number} — ${total}</span></div>
-          <div class="turn-title">${escapeHTML(title)}</div>
-          <div class="turn-bottom"><span>MUNGGAR FAJAR MUHARRAM</span><span>FIELD NOTES / ${number}</span></div>
-        </div>
-        <div class="page-turn-face page-turn-back"><span>MF. / FIELD NOTES / ${number}</span></div>
-      </div>`;
-    document.body.appendChild(overlay);
-    activeTurnNode = overlay;
+  const createFlip = (fromPage, toPage, direction) => {
+    const leaf = document.createElement("div");
+    leaf.className = "flip-leaf is-turning";
 
-    const sheet = overlay.querySelector(".page-turn-sheet");
-    const reverse = direction < 0;
-    gsap.set(sheet, {
-      transformPerspective: window.innerWidth < 640 ? 1050 : 1900,
-      transformOrigin: reverse ? "right center" : "left center",
+    const front = document.createElement("div");
+    front.className = "flip-face flip-front";
+    front.appendChild(fromPage.querySelector(".sheet-paper").cloneNode(true));
+
+    const back = document.createElement("div");
+    back.className = "flip-face flip-back";
+    back.appendChild(toPage.querySelector(".sheet-paper").cloneNode(true));
+
+    leaf.append(front, back);
+    stack.appendChild(leaf);
+    return leaf;
+  };
+
+  const turnTo = (target) => {
+    if (animating || target < 0 || target >= pages.length || target === activePage) return;
+
+    const fromPage = pages[activePage];
+    const toPage = pages[target];
+    const direction = target > activePage ? 1 : -1;
+    const oldIndex = activePage;
+    animating = true;
+    updateInterface();
+
+    if (!gsap || reducedMotion) {
+      setActivePage(target);
+      animating = false;
+      updateInterface();
+      return;
+    }
+
+    const leaf = createFlip(fromPage, toPage, direction);
+    gsap.set(leaf, {
       rotationY: 0,
-      xPercent: 0,
+      transformPerspective: window.innerWidth < 640 ? 1200 : 2200,
+      transformOrigin: "50% 50%",
       force3D: true
     });
-    activeTurn = gsap.to(sheet, {
-      rotationY: reverse ? 164 : -164,
-      xPercent: reverse ? 8 : -8,
-      opacity: 0,
-      duration: window.innerWidth < 640 ? 0.52 : 0.9,
+
+    const duration = window.innerWidth < 640 ? .72 : 1.08;
+    gsap.to(leaf, {
+      rotationY: direction > 0 ? -180 : 180,
+      duration,
       ease: "power3.inOut",
+      onUpdate: () => {
+        const progress = Math.abs(gsap.getProperty(leaf, "rotationY")) / 180;
+        leaf.style.setProperty("--turn-progress", String(progress));
+      },
       onComplete: () => {
-        overlay.remove();
-        if (activeTurnNode === overlay) activeTurnNode = null;
-        activeTurn = null;
+        leaf.remove();
+        setActivePage(target);
+        animating = false;
+        updateInterface();
+        if (oldIndex === target) return;
       }
     });
   };
 
-  sections.forEach((section, index) => {
-    section.dataset.bookPage = String(index + 1);
-    if (index > 0) {
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top 72%",
-        onEnter: () => turnPage(section, index, 1),
-        onEnterBack: () => turnPage(section, index, -1)
-      });
-    }
-
-    gsap.fromTo(section,
-      { "--fold-strength": 0.035 },
-      {
-        "--fold-strength": 0.23,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 82%",
-          end: "top 18%",
-          scrub: 0.75
-        }
-      }
-    );
+  previousButton?.addEventListener("click", () => turnTo(activePage - 1));
+  nextButton?.addEventListener("click", () => turnTo(activePage + 1));
+  chapterLinks.forEach((link) => {
+    link.addEventListener("click", () => turnTo(Number(link.dataset.page || 0)));
+  });
+  document.querySelectorAll(".wordmark[data-page]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      turnTo(Number(link.dataset.page || 0));
+    });
   });
 
-  // A small folio progress meter replaces the feeling of a conventional scrollbar.
-  const progress = document.createElement("div");
-  progress.className = "book-progress";
-  progress.setAttribute("aria-hidden", "true");
-  progress.innerHTML = '<span class="book-progress-label">01 / 05</span><span class="book-progress-track"><span class="book-progress-fill"></span></span>';
-  document.body.appendChild(progress);
-  const progressLabel = progress.querySelector(".book-progress-label");
-  const progressFill = progress.querySelector(".book-progress-fill");
+  // One wheel gesture = one physical page turn. Native document scrolling stays locked.
+  window.addEventListener("wheel", (event) => {
+    if (event.target.closest("a, button")) return;
+    event.preventDefault();
+    if (animating) return;
 
-  ScrollTrigger.create({
-    trigger: document.documentElement,
-    start: "top top",
-    end: "bottom bottom",
-    onUpdate: (self) => {
-      const current = Math.min(sections.length, Math.floor(self.progress * sections.length) + 1);
-      if (progressLabel) progressLabel.textContent = String(current).padStart(2, "0") + " / " + String(sections.length).padStart(2, "0");
-      if (progressFill) gsap.set(progressFill, { scaleX: self.progress });
+    const unit = event.deltaMode === 1 ? 18 : (event.deltaMode === 2 ? window.innerHeight : 1);
+    wheelDistance += event.deltaY * unit;
+    window.clearTimeout(wheelResetTimer);
+    wheelResetTimer = window.setTimeout(() => { wheelDistance = 0; }, 140);
+
+    if (Math.abs(wheelDistance) >= 54) {
+      const direction = wheelDistance > 0 ? 1 : -1;
+      wheelDistance = 0;
+      turnTo(activePage + direction);
+    }
+  }, { passive: false });
+
+  // Touch screens use a vertical or horizontal swipe as the page-turn gesture.
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" || event.target.closest("a, button")) return;
+    touchStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  }, { passive: true });
+
+  viewport.addEventListener("pointerup", (event) => {
+    if (!touchStart || event.pointerId !== touchStart.id || animating) {
+      touchStart = null;
+      return;
+    }
+    const dx = event.clientX - touchStart.x;
+    const dy = event.clientY - touchStart.y;
+    touchStart = null;
+    const horizontal = Math.abs(dx) > Math.abs(dy);
+    const distance = horizontal ? dx : dy;
+    if (Math.abs(distance) < 42) return;
+    const next = horizontal ? distance < 0 : distance < 0;
+    turnTo(activePage + (next ? 1 : -1));
+  }, { passive: true });
+
+  viewport.addEventListener("pointercancel", () => { touchStart = null; }, { passive: true });
+
+  // Keyboard navigation is useful when presenting the portfolio on a laptop.
+  document.addEventListener("keydown", (event) => {
+    const key = event.key;
+    if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(key)) {
+      event.preventDefault();
+      turnTo(activePage + 1);
+    } else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(key)) {
+      event.preventDefault();
+      turnTo(activePage - 1);
+    } else if (key === "Home") {
+      event.preventDefault();
+      turnTo(0);
+    } else if (key === "End") {
+      event.preventDefault();
+      turnTo(pages.length - 1);
     }
   });
 
-  // Subtle magnetic tilt and lift on project sheets; disabled on touch devices.
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    gsap.utils.toArray(".project").forEach((card) => {
-      const rotateX = gsap.quickTo(card, "rotationX", { duration: 0.38, ease: "power3.out" });
-      const rotateY = gsap.quickTo(card, "rotationY", { duration: 0.38, ease: "power3.out" });
-      card.addEventListener("pointermove", (event) => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        rotateX(-y * 2.2);
-        rotateY(x * 2.8);
-      });
-      card.addEventListener("pointerleave", () => {
-        rotateX(0);
-        rotateY(0);
-        gsap.to(card, { y: 0, duration: 0.35, ease: "power3.out" });
-      });
-      card.addEventListener("pointerenter", () => {
-        gsap.to(card, {
-          y: -4,
-          backgroundColor: "rgba(56,36,22,.22)",
-          duration: 0.32,
-          ease: "power2.out"
-        });
-      });
-      card.addEventListener("pointerleave", () => {
-        gsap.to(card, { backgroundColor: "rgba(56,36,22,0)", duration: 0.28 });
-      });
+  // Gentle paper lift on desktop; disabled for touch and coarse pointers.
+  if (gsap && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".book-page .project-link, .book-page .ink-button").forEach((link) => {
+      link.addEventListener("pointerenter", () => gsap.to(link, { y: -2, duration: .2, ease: "power2.out" }));
+      link.addEventListener("pointerleave", () => gsap.to(link, { y: 0, duration: .25, ease: "power2.out" }));
     });
   }
 
-  // Keep the mobile drawer and scroll engine in agreement.
-  if (lenis) {
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener("click", () => {
-        if (nav?.classList.contains("is-open")) closeMenu();
-      });
-    });
-  }
+  setActivePage(activePage);
+  updateInterface();
 
-  const updateActiveLink = () => {
-    const probe = window.scrollY + window.innerHeight * 0.48;
-    let active = sections[0]?.id;
-    sections.forEach((section) => {
-      if (section.offsetTop <= probe) active = section.id;
-    });
-    links.forEach((link) => link.classList.toggle("is-active", link.hash === "#" + active));
-  };
-  updateActiveLink();
-  window.addEventListener("scroll", updateActiveLink, { passive: true });
-
-  const refresh = () => ScrollTrigger.refresh();
-  window.addEventListener("load", refresh, { once: true });
-  if (document.fonts?.ready) document.fonts.ready.then(refresh);
+  // Do not let browser history or anchor defaults re-enable long-page scrolling.
+  window.addEventListener("resize", () => {
+    if (animating) return;
+    updateInterface();
+  });
 })();
