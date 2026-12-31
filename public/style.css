@@ -818,3 +818,48 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .flip-leaf { display: none !important; }
 }
+
+/* Layered paper edges make the binder feel like a real stack of sheets. */
+.book-stack::before,
+.book-stack::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, #d4c2a9 0 1px, #f6e8d5 1px 3px);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 3px 8px 13px rgba(0,0,0,.24);
+}
+.book-stack::before {
+  inset: 4px -5px -4px 5px;
+  border-radius: 4px;
+}
+.book-stack::after {
+  inset: 7px -9px -7px 9px;
+  opacity: .72;
+  border-radius: 4px;
+}
+.book-page { z-index: 2; }
+.flip-leaf { z-index: 30; }
+.binder-hardware { z-index: 50; }
+@media (max-width: 640px) {
+  .book-stack::before { inset: 3px -3px -3px 3px; }
+  .book-stack::after { inset: 5px -5px -5px 5px; }
+}
+@media (max-width: 640px) and (max-height: 740px) {
+  .book-viewport { inset: 56px 0 63px; }
+  .paper-columns { inset-top: 40px; inset: 40px 14px 31px 49px; gap: 7px; }
+  .eyebrow { margin-bottom: 6px; }
+  .display-title { font-size: clamp(35px,10vw,48px); }
+  .intro-copy, .large-copy { margin-top: 8px; font-size: 12px; }
+  .body-copy { margin-top: 5px; font-size: 8px; }
+  .cover-actions { margin-top: 10px; }
+  .cover-footnote { margin-top: 8px; }
+  .portrait-frame { height: 98px; }
+  .skill-row { padding: 5px 0; }
+  .timeline-item, .award-row, .cert-row { padding: 5px 0; }
+  .education-compact { margin-top: 6px; padding-top: 6px; }
+  .award-list, .timeline-list { margin-top: 6px; }
+  .journey-stamp { margin-top: 6px; padding: 6px 8px; }
+}
