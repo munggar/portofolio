@@ -963,3 +963,54 @@ html, body {
   .paper-columns { inset: 99px clamp(25px,4vw,58px) 100px; }
   .book-controls { height: 54px; }
 }
+
+
+/* Minimal chrome mode: let the binder paper own the entire browser window. */
+.site-header,
+.book-controls,
+.interaction-hint {
+  display: none !important;
+}
+.book-viewport {
+  inset: 0 !important;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+.book-stack {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+.paper-running-head {
+  top: 26px !important;
+}
+.paper-running-foot {
+  bottom: 24px !important;
+}
+.paper-columns {
+  inset: 72px clamp(26px,4.1vw,76px) 68px !important;
+}
+@media (max-width: 900px) {
+  .paper-running-head { top: 22px !important; }
+  .paper-running-foot { bottom: 20px !important; }
+  .paper-columns { inset: 64px 32px 62px !important; }
+}
+@media (max-width: 640px) {
+  .paper-running-head {
+    top: 14px !important;
+    left: 51px;
+    right: 17px;
+  }
+  .paper-running-foot {
+    bottom: 12px !important;
+    left: 51px;
+    right: 17px;
+  }
+  .paper-columns {
+    inset: 42px 17px 36px 53px !important;
+  }
+}
+@media (max-width: 380px) {
+  .paper-columns { inset: 40px 12px 34px 49px !important; }
+}
