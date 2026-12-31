@@ -141,6 +141,44 @@
     }
   };
 
+  // Automatically fit dense page content inside the visible sheet.
+  // The fit is recalculated only for the active page and after viewport changes.
+  let fitFrame = 0;
+  const fitPage = (page) => {
+    const columns = page?.querySelector(".paper-columns");
+    if (!columns) return;
+
+    columns.style.setProperty("--page-fit", "1");
+    window.cancelAnimationFrame(fitFrame);
+    fitFrame = window.requestAnimationFrame(() => {
+      const columnsRect = columns.getBoundingClientRect();
+      if (!columnsRect.height || !columnsRect.width) return;
+
+      let requiredHeight = columnsRect.height;
+      let requiredWidth = columnsRect.width;
+
+      columns.querySelectorAll(".paper-column").forEach((column) => {
+        const rect = column.getBoundingClientRect();
+        if (!rect.height || !rect.width) return;
+
+        requiredHeight = Math.max(requiredHeight, column.scrollHeight);
+        requiredWidth = Math.max(requiredWidth, column.scrollWidth);
+
+        // Include descendants whose visual bounds extend outside their flex column.
+        column.querySelectorAll("*").forEach((element) => {
+          const childRect = element.getBoundingClientRect();
+          requiredHeight = Math.max(requiredHeight, childRect.bottom - columnsRect.top);
+          requiredWidth = Math.max(requiredWidth, childRect.right - columnsRect.left);
+        });
+      });
+
+      const heightFit = columnsRect.height / Math.max(columnsRect.height, requiredHeight);
+      const widthFit = columnsRect.width / Math.max(columnsRect.width, requiredWidth);
+      const fit = Math.max(0.68, Math.min(1, heightFit, widthFit) * 0.985);
+      columns.style.setProperty("--page-fit", fit.toFixed(3));
+    });
+  };
+
   const setActivePage = (index) => {
     pages.forEach((page, pageIndex) => {
       const isActive = pageIndex === index;
@@ -153,6 +191,7 @@
     if (status) status.textContent = "Page " + (index + 1) + " of " + pages.length + ": " + title;
     revealPage(pages[index]);
     updateInterface();
+    fitPage(pages[index]);
   };
 
   const createFlip = (fromPage, toPage, direction) => {
@@ -301,5 +340,19 @@
   window.addEventListener("resize", () => {
     if (animating) return;
     updateInterface();
+    fitPage(pages[activePage]);
+  });
+  window.addEventListener("orientationchange", () => {
+    window.setTimeout(() => fitPage(pages[activePage]), 180);
+  });
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => fitPage(pages[activePage]));
+  }
+  pages.forEach((page) => {
+    page.querySelectorAll("img").forEach((image) => {
+      if (!image.complete) image.addEventListener("load", () => {
+        if (page === pages[activePage]) fitPage(page);
+      }, { once: true });
+    });
   });
 })();
