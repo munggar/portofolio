@@ -177,28 +177,61 @@
     return [...element.querySelectorAll(".word-inner")];
   };
 
+  // Direction-aware word reveals: enter from below while scrolling down,
+  // and from above when the same heading re-enters while scrolling up.
+  const revealWords = (words, fromTop, delay = 0) => {
+    gsap.killTweensOf(words);
+    gsap.fromTo(words,
+      {
+        yPercent: fromTop ? -112 : 112,
+        autoAlpha: 0,
+        rotateZ: fromTop ? -2 : 2
+      },
+      {
+        yPercent: 0,
+        autoAlpha: 1,
+        rotateZ: 0,
+        duration: 0.82,
+        stagger: { each: 0.055, from: fromTop ? "end" : "start" },
+        ease: "power4.out",
+        delay,
+        overwrite: "auto"
+      }
+    );
+  };
+
   const headings = [...document.querySelectorAll(".split-words")];
   headings.forEach((heading, index) => {
     const words = splitWords(heading);
     if (!words.length) return;
     gsap.set(words, { yPercent: 112, autoAlpha: 0, rotateZ: 2 });
-    gsap.to(words, {
-      yPercent: 0,
-      autoAlpha: 1,
-      rotateZ: 0,
-      duration: 0.82,
-      stagger: { each: 0.055, from: "start" },
-      ease: "power4.out",
-      delay: index === 0 ? 0.18 : 0,
-      scrollTrigger: {
-        trigger: heading,
-        start: "top 88%",
-        toggleActions: "play none none reverse"
-      }
+
+    ScrollTrigger.create({
+      trigger: heading,
+      start: "top 88%",
+      end: "bottom top",
+      onEnter: () => revealWords(words, false, index === 0 ? 0.18 : 0),
+      onEnterBack: () => revealWords(words, true)
     });
   });
 
-  // Section content reveals in a gentle stagger.
+  // Direction-aware reveals for supporting text and content cards.
+  // A fresh tween is created on every viewport entry so the element can
+  // reveal from below on downward scroll and from above on upward scroll.
+  const revealElement = (element, fromTop) => {
+    gsap.killTweensOf(element);
+    gsap.fromTo(element,
+      { y: fromTop ? -26 : 26, autoAlpha: 0 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.72,
+        ease: "power3.out",
+        overwrite: "auto"
+      }
+    );
+  };
+
   const revealSelectors = [
     ".about-copy > p",
     ".about-facts > div",
@@ -212,20 +245,14 @@
   ];
   revealSelectors.forEach((selector) => {
     gsap.utils.toArray(selector).forEach((element) => {
-      gsap.fromTo(element,
-        { y: 26, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.72,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: element,
-            start: "top 91%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
+      gsap.set(element, { autoAlpha: 0 });
+      ScrollTrigger.create({
+        trigger: element,
+        start: "top 91%",
+        end: "bottom top",
+        onEnter: () => revealElement(element, false),
+        onEnterBack: () => revealElement(element, true)
+      });
     });
   });
 
