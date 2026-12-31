@@ -81,6 +81,14 @@
     if (window.__portfolioLenis) window.__portfolioLenis.start();
   };
 
+  // Escape closes the mobile menu; the backdrop remains a full-screen close target.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+
   menuToggle?.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
