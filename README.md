@@ -1,4 +1,4 @@
-# Munggar Fajar Muharram — Portfolio
+# Munggar Fajar Muharram - Portfolio
 
 Editorial portfolio website for AI Engineering and Backend Development.
 
