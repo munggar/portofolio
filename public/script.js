@@ -4,6 +4,7 @@
   const header = document.getElementById("site-header");
   const menuToggle = document.getElementById("menu-toggle");
   const nav = document.getElementById("site-nav");
+  const menuBackdrop = document.getElementById("menu-backdrop");
   const navLinks = [...document.querySelectorAll(".nav-link")];
   const year = document.getElementById("year");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -73,7 +74,9 @@
 
   const closeMenu = () => {
     menuToggle?.setAttribute("aria-expanded", "false");
+    menuToggle?.setAttribute("aria-label", "Open navigation");
     nav?.classList.remove("is-open");
+    menuBackdrop?.classList.remove("is-visible");
     document.body.classList.remove("menu-open");
     if (window.__portfolioLenis) window.__portfolioLenis.start();
   };
@@ -81,10 +84,13 @@
   menuToggle?.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
     nav?.classList.toggle("is-open", !isOpen);
+    menuBackdrop?.classList.toggle("is-visible", !isOpen);
     document.body.classList.toggle("menu-open", !isOpen);
     if (window.__portfolioLenis) isOpen ? window.__portfolioLenis.start() : window.__portfolioLenis.stop();
   });
+  menuBackdrop?.addEventListener("click", closeMenu);
   navLinks.forEach((link) => link.addEventListener("click", closeMenu));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
