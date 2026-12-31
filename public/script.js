@@ -230,7 +230,6 @@
 
   // One wheel gesture = one physical page turn. Native document scrolling stays locked.
   window.addEventListener("wheel", (event) => {
-    if (event.target.closest("a, button")) return;
     event.preventDefault();
     if (animating) return;
 
