@@ -864,3 +864,102 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline
   .award-list, .timeline-list { margin-top: 6px; }
   .journey-stamp { margin-top: 6px; padding: 6px 8px; }
 }
+
+
+/* TRUE FULL-BLEED BOOK: the binder canvas occupies the entire browser viewport.
+   Header and page controls float above the paper instead of shrinking it. */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+}
+.book-viewport {
+  position: fixed;
+  inset: 0 !important;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+}
+.book-stack {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: none !important;
+}
+.book-page, .sheet-paper { width: 100%; height: 100%; }
+.site-header {
+  height: 68px;
+  padding-left: clamp(22px,4vw,76px);
+  padding-right: clamp(22px,4vw,76px);
+  background: linear-gradient(180deg, rgba(16,9,4,.96), rgba(16,9,4,.82));
+}
+.book-controls {
+  bottom: 0;
+  height: 68px;
+  background: linear-gradient(0deg, rgba(16,9,4,.98), rgba(16,9,4,.83));
+}
+.paper-running-head {
+  top: 88px;
+}
+.paper-running-foot {
+  bottom: 84px;
+}
+.paper-columns {
+  inset: 132px clamp(26px,4.1vw,76px) 126px;
+}
+.interaction-hint {
+  bottom: 75px;
+}
+.binder-hardware { top: 0; bottom: 0; }
+
+@media (max-width: 900px) {
+  .site-header { height: 62px; }
+  .book-viewport { inset: 0 !important; }
+  .book-stack { width: 100vw !important; height: 100dvh !important; }
+  .paper-running-head { top: 78px; }
+  .paper-running-foot { bottom: 78px; }
+  .paper-columns { inset: 116px 32px 116px; }
+  .book-controls { height: 62px; }
+}
+@media (max-width: 640px) {
+  .site-header { height: 52px; }
+  .book-viewport {
+    inset: 0 !important;
+    padding: 0 !important;
+  }
+  .book-stack {
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+  .paper-running-head {
+    top: 63px;
+    left: 51px;
+    right: 17px;
+  }
+  .paper-running-foot {
+    bottom: 68px;
+    left: 51px;
+    right: 17px;
+  }
+  .paper-columns {
+    inset: 91px 17px 96px 53px;
+  }
+  .book-controls {
+    height: 58px;
+    background: linear-gradient(0deg, rgba(16,9,4,.99), rgba(16,9,4,.86));
+  }
+  .interaction-hint { display: none; }
+}
+@media (max-width: 380px) {
+  .book-viewport { inset: 0 !important; }
+  .paper-columns { inset: 88px 12px 91px 49px; }
+}
+@media (max-height: 700px) and (min-width: 641px) {
+  .book-viewport { inset: 0 !important; }
+  .paper-running-head { top: 66px; }
+  .paper-running-foot { bottom: 62px; }
+  .paper-columns { inset: 99px clamp(25px,4vw,58px) 100px; }
+  .book-controls { height: 54px; }
+}
