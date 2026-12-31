@@ -1,59 +1,54 @@
 {
   "name": "Munggar Fajar Muharram",
-  "title": "Web Developer",
-  "about": "Web Developer asal Bandung yang berfokus pada pembuatan aplikasi berbasis web dengan pengalaman di Laravel, Node.js, dan integrasi API. Terbiasa mengembangkan project full-stack dengan desain interaktif dan sistem fungsional yang efisien.",
+  "title": "AI Engineer Intern | Backend Development",
+  "about": "Mahasiswa Sistem Teknologi Informasi UHAMKA dengan IPK 3,57 yang berfokus pada AI Engineering dan Backend Development. Berpengalaman mengembangkan backend aplikasi kolaboratif, REST API, database relasional, integrasi layanan AI, alur kerja RAG, dan deployment.",
   "skills": [
-    "HTML",
-    "CSS",
-    "JavaScript",
+    "AI Integration",
+    "Retrieval-Augmented Generation (RAG)",
+    "Document Processing",
     "PHP",
+    "Python (pengembangan aktif)",
+    "JavaScript",
+    "TypeScript",
     "Laravel",
-    "Node.js",
-    "Express",
-    "MySQL",
     "REST API",
-    "Git"
+    "Supabase Edge Functions (Deno)",
+    "PostgreSQL",
+    "MySQL",
+    "Relational Database Design",
+    "Backend Deployment",
+    "Render",
+    "Git",
+    "GitHub",
+    "Microsoft Excel"
   ],
   "projects": [
     {
-      "name": "Penjualan App",
-      "desc": "A Laravel-based web application designed for managing product sales, customers, and transactions efficiently. It demonstrates CRUD operations, authentication, and database relationships using MySQL.",
-      "role": "Full-stack Developer",
-      "tech": ["Laravel", "PHP", "MySQL", "HTML", "CSS", "JavaScript"],
-      "link": "https://github.com/munggar/penjualan"
+      "name": "SkillBridge AI",
+      "desc": "AI Career Development Platform untuk analisis kompetensi, roadmap pembelajaran, dan penemuan peluang karier.",
+      "role": "Bertanggung jawab atas keseluruhan pengembangan backend dan deployment dalam tim.",
+      "tech": ["Supabase", "PostgreSQL", "TypeScript", "Deno Edge Functions", "AI Integration", "RAG"],
+      "link": "https://github.com/munggar/skillBridge-ai"
     },
     {
-      "name": "WhatsApp Bot (Wabot)",
-      "desc": "A Node.js-based WhatsApp bot for automating message responses and improving communication efficiency. It includes command handling and integration with external APIs.",
-      "role": "Backend Developer",
-      "tech": ["Node.js", "JavaScript", "Express", "REST API"],
-      "link": "https://github.com/munggar/wabot"
+      "name": "CourseRecom",
+      "desc": "AI-Based Course Recommendation System berdasarkan data akademik, KHS, minat, dan prasyarat mata kuliah.",
+      "role": "Bertanggung jawab atas seluruh pengembangan backend dan deployment; frontend dikembangkan anggota tim lain.",
+      "tech": ["Laravel", "PHP", "PostgreSQL", "MySQL", "REST API"],
+      "link": "https://github.com/munggar/CourseRecom"
     },
     {
-      "name": "Ujikom Project",
-      "desc": "A simple PHP project created for competency testing (Ujikom), focusing on CRUD features and structured database integration.",
-      "role": "Web Developer",
-      "tech": ["PHP", "MySQL", "HTML", "CSS"],
-      "link": "https://github.com/munggar/ujikom"
-    },
-    {
-      "name": "Form Handling App",
-      "desc": "A lightweight PHP project demonstrating data validation, input sanitization, and form handling in a clean user interface.",
-      "role": "Frontend & Backend Developer",
-      "tech": ["PHP", "HTML", "CSS"],
-      "link": "https://github.com/munggar/form"
-    },
-    {
-      "name": "Project PKK",
-      "desc": "A collaborative Laravel project for community-related activities and data management. Includes user authentication, admin dashboard, and data reporting features.",
-      "role": "Full-stack Developer",
-      "tech": ["Laravel", "PHP", "MySQL", "Blade"],
-      "link": "https://github.com/munggar/projectPKK"
+      "name": "WarungPintar",
+      "desc": "Web-Based Business Management Application.",
+      "role": "Pengembangan web, backend, dan deployment.",
+      "tech": ["Web Development", "Backend", "Deployment"],
+      "link": "https://github.com/munggar/WarungPintar"
     }
   ],
   "contact": {
     "github": "https://github.com/munggar",
-    "email": "igarakun2@gmail.com",
-    "instagram": "@garrzx_"
+    "email": "munggar.fajarm@uhamka.ac.id",
+    "phone": "081572014163",
+    "location": "Jakarta, Indonesia"
   }
 }
