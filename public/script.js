@@ -45,14 +45,14 @@
     };
     window.addEventListener("pointermove", moveCursor, { passive: true });
     document.addEventListener("pointerover", (event) => {
-      const target = event.target.closest("a, button, [data-cursor], .motion-card");
+      const target = event.target.closest("a, button");
       if (!target) return;
-      const label = target.dataset.cursor || (target.matches(".project-card") ? "VIEW" : target.matches("a[href^='mailto:']") ? "EMAIL" : "OPEN");
+      const label = target.dataset.cursor || (target.matches("a[href^='mailto:']") ? "EMAIL" : "OPEN");
       cursorRing.querySelector("span").textContent = label;
       cursorRing.classList.add("is-active");
     });
     document.addEventListener("pointerout", (event) => {
-      if (event.target.closest("a, button, [data-cursor], .motion-card")) cursorRing.classList.remove("is-active");
+      if (event.target.closest("a, button")) cursorRing.classList.remove("is-active");
     });
     document.addEventListener("pointerleave", () => {
       cursorDot.style.opacity = "0";
@@ -99,27 +99,93 @@
   });
   mobile.addEventListener("change", closeMenu);
 
-  const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
+  // Only cards with a detail template get a full-card button. Repository links
+  // remain separate controls, including for keyboard and screen-reader users.
+  const dialog = document.getElementById("card-dialog");
+  if (dialog && typeof dialog.showModal === "function") {
+    const title = dialog.querySelector("#detail-title");
+    const kind = dialog.querySelector(".detail-kind");
+    const content = dialog.querySelector(".detail-content");
+    let opener;
+
+    document.querySelectorAll("article > template[data-detail]").forEach((template) => {
+      const card = template.parentElement;
+      const name = card.querySelector("h3").textContent.trim().replace(/\.$/, "");
+      const projectHeading = card.querySelector(".project-heading");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "detail-trigger";
+      button.dataset.cursor = "VIEW";
+      button.textContent = projectHeading ? "Project details" : "Details";
+      button.setAttribute("aria-label", button.textContent + " for " + name);
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-controls", dialog.id);
+      card.classList.add("has-details");
+      (projectHeading || card.querySelector(".recognition-item > div") || card).append(button);
+
+      button.addEventListener("click", () => {
+        opener = button;
+        title.textContent = name;
+        kind.textContent = projectHeading
+          ? card.querySelector(".project-number").textContent
+          : template.dataset.detail + " / " + card.querySelector(".micro").textContent;
+        content.replaceChildren(template.content.cloneNode(true));
+        if (projectHeading) {
+          content.querySelector(".detail-stack").replaceWith(card.querySelector(".tag-row").cloneNode(true));
+          const repo = card.querySelector(".project-link").cloneNode(true);
+          repo.removeAttribute("style"); // Omit any in-progress hover transform.
+          content.append(repo);
+        }
+        dialog.classList.toggle("project-detail", Boolean(projectHeading));
+        document.documentElement.classList.add("detail-open");
+        window.__portfolioLenis?.stop();
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    });
+
+    dialog.querySelector(".detail-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("detail-open");
+      window.__portfolioLenis?.start();
+      content.replaceChildren();
+      opener?.focus({ preventScroll: true });
+    });
+  }
+
+  // One current section across touch, desktop and reduced-motion navigation.
+  const sections = navLinks.map((link) => document.getElementById(link.hash.slice(1)));
+  let activeIndex = -1;
+  const updateHeader = () => {
+    header?.classList.toggle("is-scrolled", window.scrollY > 24);
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const marker = Math.max(96, window.innerHeight * 0.3);
+    let index = sections.length - 1;
+    while (!atEnd && index > 0 && sections[index].getBoundingClientRect().top > marker) index--;
+    if (index === activeIndex) return;
+    activeIndex = index;
+    navLinks.forEach((link, i) => {
+      link.classList.toggle("is-active", i === index);
+      if (i === index) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("resize", updateHeader);
+  window.addEventListener("load", updateHeader, { once: true });
 
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
 
-  // Keep the page fully readable if an animation library is unavailable.
-  if (!gsap || !ScrollTrigger || reducedMotion) {
-    if ("IntersectionObserver" in window) {
-      const sections = [...document.querySelectorAll("main section[id]")];
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => link.classList.toggle("is-active", link.hash === "#" + entry.target.id));
-        });
-      }, { rootMargin: "-38% 0px -54% 0px" });
-      sections.forEach((section) => observer.observe(section));
-    }
-    return;
-  }
+  // Navigation and details do not depend on animation libraries.
+  if (!gsap || !ScrollTrigger || reducedMotion) return;
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -219,6 +285,8 @@
   // A fresh tween is created on every viewport entry so the element can
   // reveal from below on downward scroll and from above on upward scroll.
   const revealElement = (element, fromTop) => {
+    // Keyboard users can reach a card before it crosses the reveal threshold.
+    if (element.matches(":focus-within")) return;
     gsap.killTweensOf(element);
     gsap.fromTo(element,
       { y: fromTop ? -26 : 26, autoAlpha: 0 },
@@ -245,7 +313,14 @@
   ];
   revealSelectors.forEach((selector) => {
     gsap.utils.toArray(selector).forEach((element) => {
-      gsap.set(element, { autoAlpha: 0 });
+      if (element.matches(".has-details, a")) {
+        element.addEventListener("focusin", () => {
+          gsap.killTweensOf(element);
+          gsap.set(element, { y: 0, autoAlpha: 1 });
+        });
+      } else {
+        gsap.set(element, { autoAlpha: 0 });
+      }
       ScrollTrigger.create({
         trigger: element,
         start: "top 91%",
@@ -256,53 +331,16 @@
     });
   });
 
-  // Desktop card hover: restrained lift and perspective tilt.
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    gsap.utils.toArray("[data-motion-card]").forEach((card) => {
-      const tiltX = gsap.quickTo(card, "rotationX", { duration: 0.35, ease: "power2.out" });
-      const tiltY = gsap.quickTo(card, "rotationY", { duration: 0.35, ease: "power2.out" });
-
-      card.addEventListener("pointermove", (event) => {
-        const cardRect = card.getBoundingClientRect();
-        card.style.setProperty("--pointer-x", `${event.clientX - cardRect.left}px`);
-        card.style.setProperty("--pointer-y", `${event.clientY - cardRect.top}px`);
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        tiltX(-y * 2);
-        tiltY(x * 2.5);
-      });
-      card.addEventListener("pointerenter", () => {
-        gsap.to(card, { y: -5, duration: 0.3, ease: "power2.out" });
-      });
-      card.addEventListener("pointerleave", () => {
-        tiltX(0);
-        tiltY(0);
-        gsap.to(card, { y: 0, duration: 0.4, ease: "power3.out" });
-      });
-    });
-
-    gsap.utils.toArray(".button, .project-link, .quiet-link").forEach((link) => {
+  if (finePointer) {
+    gsap.utils.toArray(".button, .quiet-link").forEach((link) => {
       link.addEventListener("pointerenter", () => gsap.to(link, { y: -2, duration: 0.2, ease: "power2.out" }));
       link.addEventListener("pointerleave", () => gsap.to(link, { y: 0, duration: 0.25, ease: "power2.out" }));
     });
   }
 
-  // Active navigation follows the visible section.
-  const sections = [...document.querySelectorAll("main section[id]")];
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => link.classList.toggle("is-active", link.hash === "#" + entry.target.id));
-      });
-    }, { rootMargin: "-38% 0px -54% 0px" });
-    sections.forEach((section) => observer.observe(section));
-  }
-
   // Magnetic micro-interactions on primary actions, limited to precise pointers.
   if (finePointer && !reducedMotion) {
-    document.querySelectorAll(".button, .project-link, .back-top").forEach((element) => {
+    document.querySelectorAll(".button, .back-top").forEach((element) => {
       element.addEventListener("pointermove", (event) => {
         const rect = element.getBoundingClientRect();
         const dx = (event.clientX - rect.left - rect.width / 2) * 0.08;

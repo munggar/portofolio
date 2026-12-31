@@ -34,14 +34,14 @@
       "name": "CourseRecom",
       "desc": "AI-Based Course Recommendation System berdasarkan data akademik, KHS, minat, dan prasyarat mata kuliah.",
       "role": "Bertanggung jawab atas seluruh pengembangan backend dan deployment; frontend dikembangkan anggota tim lain.",
-      "tech": ["Laravel", "PHP", "PostgreSQL", "MySQL", "REST API"],
+      "tech": ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "REST API"],
       "link": "https://github.com/munggar/CourseRecom"
     },
     {
       "name": "WarungPintar",
       "desc": "Web-Based Business Management Application.",
       "role": "Pengembangan web, backend, dan deployment.",
-      "tech": ["Web Development", "Backend", "Deployment"],
+      "tech": ["JavaScript", "PWA", "IndexedDB", "Supabase"],
       "link": "https://github.com/munggar/WarungPintar"
     }
   ],

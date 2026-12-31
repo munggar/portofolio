@@ -10,14 +10,14 @@
     {
       "name": "CourseRecom",
       "description": "AI-based course recommendation system using academic records, KHS, student interests, and course prerequisites.",
-      "technologies": ["Laravel", "PHP", "PostgreSQL", "MySQL", "REST API"],
+      "technologies": ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "REST API"],
       "role": "Backend Developer & Deployment",
       "link": "https://github.com/munggar/CourseRecom"
     },
     {
       "name": "WarungPintar",
       "description": "Web-based business management application.",
-      "technologies": ["Web Development", "Backend", "Deployment"],
+      "technologies": ["JavaScript", "PWA", "IndexedDB", "Supabase"],
       "role": "Development Project",
       "link": "https://github.com/munggar/WarungPintar"
     }

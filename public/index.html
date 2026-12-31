@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,12 +16,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.32/dist/lenis.css">
-  <link rel="stylesheet" href="style.css?v=hero-title-clip-1">
+  <link rel="stylesheet" href="style.css?v=card-details-1">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.3.32/dist/lenis.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-  <script src="script.js?v=directional-reveal-1" defer></script>
+  <script src="script.js?v=card-details-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">SKIP TO CONTENT</a>
@@ -35,11 +35,12 @@
       <span></span><span></span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-lenis-prevent>
-      <a class="nav-link is-active" href="#home">HOME</a>
+      <a class="nav-link is-active" aria-current="location" href="#home">HOME</a>
       <a class="nav-link" href="#about">ABOUT</a>
       <a class="nav-link" href="#expertise">EXPERTISE</a>
       <a class="nav-link" href="#work">PROJECTS</a>
       <a class="nav-link" href="#journey">JOURNEY</a>
+      <a class="nav-link" href="#learning">LEARNING</a>
       <a class="nav-link" href="#contact">CONTACT</a>
     </nav>
     <span class="header-note">PORTFOLIO / 2026</span>
@@ -68,10 +69,10 @@
             <span>GPA / 3.57</span>
           </div>
         </div>
-        <figure class="hero-portrait" data-motion-card>
+        <figure class="hero-portrait">
           <div class="portrait-top mono micro"><span>FIG. 01</span><span>PROFILE / MFM</span></div>
           <div class="portrait-frame">
-            <img src="images/munggar-profile.webp" alt="Munggar Fajar Muharram mengenakan jas almamater hijau, berdiri menghadap kamera.">
+            <img src="images/munggar-profile.webp" alt="Munggar Fajar Muharram wearing a green university blazer.">
             <span class="portrait-crosshair" aria-hidden="true"></span>
             <span class="portrait-coord portrait-coord-top mono">MF / 01</span>
             <span class="portrait-coord portrait-coord-bottom mono">AI · BACKEND · DATA</span>
@@ -109,35 +110,35 @@
         <p class="section-intro-copy">A practical toolkit focused on backend systems, data foundations, and AI-powered features.</p>
       </div>
       <div class="expertise-grid">
-        <article class="expertise-card motion-card" data-motion-card>
+        <article class="expertise-card">
           <span class="card-index mono micro">01 / INTELLIGENCE</span>
           <div class="card-symbol" aria-hidden="true"><i data-lucide="brain-circuit"></i></div>
           <h3 class="split-words">AI & DATA</h3>
           <p>AI Integration, Retrieval-Augmented Generation (RAG), document processing, and connecting AI capabilities to application workflows.</p>
           <div class="tag-row"><span>AI INTEGRATION</span><span>RAG</span><span>DOCUMENT AI</span></div>
         </article>
-        <article class="expertise-card motion-card" data-motion-card>
+        <article class="expertise-card">
           <span class="card-index mono micro">02 / ENGINEERING</span>
           <div class="card-symbol" aria-hidden="true"><i data-lucide="code-2"></i></div>
           <h3 class="split-words">BACKEND & API</h3>
           <p>Building application logic, service layers, API integrations, authentication flows, and backend features.</p>
           <div class="tag-row"><span>LARAVEL</span><span>PHP</span><span>REST API</span><span>DENO</span></div>
         </article>
-        <article class="expertise-card motion-card" data-motion-card>
+        <article class="expertise-card">
           <span class="card-index mono micro">03 / FOUNDATIONS</span>
           <div class="card-symbol" aria-hidden="true"><i data-lucide="database"></i></div>
           <h3 class="split-words">DATABASE</h3>
           <p>Relational database design, data modeling, query workflows, and managing application data consistently.</p>
           <div class="tag-row"><span>POSTGRESQL</span><span>MYSQL</span></div>
         </article>
-        <article class="expertise-card motion-card" data-motion-card>
+        <article class="expertise-card">
           <span class="card-index mono micro">04 / LANGUAGES</span>
           <div class="card-symbol" aria-hidden="true"><i data-lucide="braces"></i></div>
           <h3 class="split-words">PROGRAMMING</h3>
           <p>Working with PHP and JavaScript, using TypeScript in modern backend workflows, and actively developing Python skills.</p>
           <div class="tag-row"><span>PHP</span><span>PYTHON</span><span>JAVASCRIPT</span><span>TYPESCRIPT</span></div>
         </article>
-        <article class="expertise-card motion-card" data-motion-card>
+        <article class="expertise-card">
           <span class="card-index mono micro">05 / DELIVERY</span>
           <div class="card-symbol" aria-hidden="true"><i data-lucide="workflow"></i></div>
           <h3 class="split-words">DEPLOYMENT & TOOLS</h3>
@@ -154,8 +155,8 @@
         <p class="section-intro-copy">A selection of collaborative and independent projects. My contribution is centered on backend development, data, AI integration, and deployment.</p>
       </div>
       <div class="project-list">
-        <article class="project-card motion-card" data-motion-card data-cursor="VIEW">
-          <div class="project-number mono micro">PROJECT / 01</div>
+        <article class="project-card">
+          <div class="project-heading"><span class="project-number mono micro">PROJECT / 01</span></div>
           <div class="project-body">
             <div class="project-title-wrap">
               <p class="project-type mono micro">AI CAREER DEVELOPMENT PLATFORM · IN DEVELOPMENT</p>
@@ -168,11 +169,33 @@
           </div>
           <div class="project-footer">
             <div class="tag-row"><span>SUPABASE</span><span>POSTGRESQL</span><span>TYPESCRIPT</span><span>DENO EDGE FUNCTIONS</span><span>RAG</span></div>
-            <a class="project-link" href="https://github.com/munggar/skillBridge-ai" target="_blank" rel="noopener noreferrer">VIEW REPOSITORY <span>↗</span></a>
+            <a class="project-link" data-cursor="GITHUB" href="https://github.com/munggar/skillBridge-ai" target="_blank" rel="noopener noreferrer">VIEW REPOSITORY <span>↗</span></a>
           </div>
+          <template data-detail="Project">
+            <p>SkillBridge AI compares a candidate’s portfolio with the skills needed for a target role. It highlights gaps in the evidence and turns them into a learning roadmap with specific tasks.</p>
+            <h3>My contribution</h3>
+            <p>I work on the backend and deployment. I build the APIs that manage career data, process uploaded documents and retrieve relevant evidence for the AI using retrieval-augmented generation (RAG).</p>
+            <h3>Technology</h3>
+            <div class="detail-stack"></div>
+            <h3>Screenshots <span>Demo data</span></h3>
+            <div class="detail-gallery">
+              <a href="images/projects/skillbridge-home.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/projects/skillbridge-home.png" alt="Dashboard comparing current readiness with the target for a frontend role" width="390" height="844">
+                <span>Readiness&nbsp;↗</span>
+              </a>
+              <a href="images/projects/skillbridge-skills.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/projects/skillbridge-skills.png" alt="Breakdown of skills for a target role" width="390" height="844">
+                <span>Skills&nbsp;↗</span>
+              </a>
+              <a href="images/projects/skillbridge-roadmap.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/projects/skillbridge-roadmap.png" alt="Suggested steps on the learning roadmap" width="390" height="844">
+                <span>Roadmap&nbsp;↗</span>
+              </a>
+            </div>
+          </template>
         </article>
-        <article class="project-card motion-card" data-motion-card>
-          <div class="project-number mono micro">PROJECT / 02</div>
+        <article class="project-card">
+          <div class="project-heading"><span class="project-number mono micro">PROJECT / 02</span></div>
           <div class="project-body">
             <div class="project-title-wrap">
               <p class="project-type mono micro">AI-BASED COURSE RECOMMENDATION SYSTEM</p>
@@ -184,12 +207,26 @@
             </div>
           </div>
           <div class="project-footer">
-            <div class="tag-row"><span>LARAVEL</span><span>PHP</span><span>POSTGRESQL</span><span>MYSQL</span><span>REST API</span></div>
-            <a class="project-link" href="https://github.com/munggar/CourseRecom" target="_blank" rel="noopener noreferrer">VIEW REPOSITORY <span>↗</span></a>
+            <div class="tag-row"><span>PYTHON</span><span>FASTAPI</span><span>SQLALCHEMY</span><span>POSTGRESQL</span><span>REST API</span></div>
+            <a class="project-link" data-cursor="GITHUB" href="https://github.com/munggar/CourseRecom" target="_blank" rel="noopener noreferrer">VIEW REPOSITORY <span>↗</span></a>
           </div>
+          <template data-detail="Project">
+            <p>CourseRecom helps students build a study plan from their transcript, interests and remaining credits. It checks prerequisites and flags courses they have already passed before they submit the plan to an academic advisor.</p>
+            <h3>My contribution</h3>
+            <p>I developed and deployed the backend, including the FastAPI endpoints, authentication, SQLAlchemy models and database migrations. I also implemented and tested the recommendation logic and academic rules. A teammate built the frontend.</p>
+            <h3>Technology</h3>
+            <div class="detail-stack"></div>
+            <h3>Screenshots <span>Demo data</span></h3>
+            <div class="detail-gallery wide">
+              <a href="images/projects/courserecom-advisor.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/projects/courserecom-advisor.png" alt="CourseRecom dashboard for reviewing student study plans" width="1366" height="1008">
+                <span>Academic advisor dashboard&nbsp;↗</span>
+              </a>
+            </div>
+          </template>
         </article>
-        <article class="project-card motion-card" data-motion-card>
-          <div class="project-number mono micro">PROJECT / 03</div>
+        <article class="project-card">
+          <div class="project-heading"><span class="project-number mono micro">PROJECT / 03</span></div>
           <div class="project-body">
             <div class="project-title-wrap">
               <p class="project-type mono micro">WEB-BASED BUSINESS MANAGEMENT APPLICATION</p>
@@ -201,9 +238,31 @@
             </div>
           </div>
           <div class="project-footer">
-            <div class="tag-row"><span>WEB DEVELOPMENT</span><span>BACKEND</span><span>DEPLOYMENT</span></div>
-            <a class="project-link" href="https://github.com/munggar/WarungPintar" target="_blank" rel="noopener noreferrer">VIEW REPOSITORY <span>↗</span></a>
+            <div class="tag-row"><span>JAVASCRIPT</span><span>PWA</span><span>INDEXEDDB</span><span>SUPABASE</span></div>
+            <a class="project-link" data-cursor="GITHUB" href="https://github.com/munggar/WarungPintar" target="_blank" rel="noopener noreferrer">VIEW REPOSITORY <span>↗</span></a>
           </div>
+          <template data-detail="Project">
+            <p>WarungPintar helps small shop owners record sales, monitor stock and track expenses and customer debts. They can keep recording transactions offline and sync their data when the connection returns.</p>
+            <h3>My contribution</h3>
+            <p>I worked on the web application and its backend, handled deployment and maintained the application. The app stores records locally in IndexedDB and uses Supabase for authentication and synchronization.</p>
+            <h3>Technology</h3>
+            <div class="detail-stack"></div>
+            <h3>Screenshots <span>Demo data</span></h3>
+            <div class="detail-gallery">
+              <a href="images/projects/warung-beranda.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/projects/warung-beranda.png" alt="WarungPintar home screen with sample shop data" width="410" height="866">
+                <span>Overview&nbsp;↗</span>
+              </a>
+              <a href="images/projects/warung-kasir.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/projects/warung-kasir.png" alt="Point of sale with products and an itemized cart" width="410" height="866">
+                <span>Checkout&nbsp;↗</span>
+              </a>
+              <a href="images/projects/warung-produk.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/projects/warung-produk.png" alt="Product list with prices and stock levels" width="410" height="866">
+                <span>Inventory&nbsp;↗</span>
+              </a>
+            </div>
+          </template>
         </article>
       </div>
       <div class="all-projects-link"><span class="mono micro">MORE CODE & EXPERIMENTS</span><a href="https://github.com/munggar" target="_blank" rel="noopener noreferrer">GITHUB / MUNGGAR ↗</a></div>
@@ -216,15 +275,15 @@
           <p class="eyebrow mono">PROFESSIONAL EXPERIENCE</p>
           <h2 class="section-title split-words">THE PATH<br><span>SO FAR.</span></h2>
           <div class="timeline">
-            <article class="timeline-item motion-card">
+            <article class="timeline-item">
               <div class="timeline-date mono micro">MAY - JUL 2022</div>
               <div class="timeline-content"><h3>DATA ENTRY / INTERNSHIP</h3><p class="timeline-place">PT INOVASI EDUKASI KARYA ANAK NEGERI</p><p>Entered and updated university data from different countries using Microsoft Excel, while helping maintain data consistency.</p></div>
             </article>
-            <article class="timeline-item motion-card">
+            <article class="timeline-item">
               <div class="timeline-date mono micro">AROUND 1 YEAR</div>
               <div class="timeline-content"><h3>CASHIER - OMI</h3><p>Served customers, processed sales and payments, and supported store operations with accurate transaction records.</p></div>
             </article>
-            <article class="timeline-item motion-card">
+            <article class="timeline-item">
               <div class="timeline-date mono micro">3 MONTHS</div>
               <div class="timeline-content"><h3>IT & DATA ENTRY SUPPORT</h3><p>Supported data entry and management, and helped resolve basic computer and Wi-Fi connectivity issues.</p></div>
             </article>
@@ -239,9 +298,44 @@
           <p class="eyebrow mono">MILESTONES & RECOGNITION</p>
           <h2 class="section-title split-words">PROGRESS IS<br><span>THE PROCESS.</span></h2>
           <div class="recognition-list">
-            <article class="recognition-item motion-card"><span class="mono micro">17 NOV 2026</span><div><h3>GOLD MEDAL - KOMPETISI MAHASISWA MUHAMMADIYAH</h3><p>Software Application Development category, representing the UHAMKA team.</p></div></article>
-            <article class="recognition-item motion-card"><span class="mono micro">23 DEC 2026</span><div><h3>SEMIFINALIST - STACK GDGOC ITB HACKATHON</h3><p>Participated with Team CodeMu.</p></div></article>
-            <article class="recognition-item motion-card"><span class="mono micro">SMK</span><div><h3>CODING TEAM LEAD</h3><p>Led a five-member team in a vocational high school coding competition.</p></div></article>
+            <article class="recognition-item">
+              <span class="mono micro">17 NOV 2026</span>
+              <div><h3>GOLD MEDAL - KOMPETISI MAHASISWA MUHAMMADIYAH</h3><p>Software Application Development category, representing the UHAMKA team.</p></div>
+              <template data-detail="Recognition">
+                <p>I represented UHAMKA in the Software Application Development category. Our project, WarungPintar, helps small shops manage sales and inventory even when internet access is unreliable.</p>
+                <dl>
+                  <div><dt>Date</dt><dd>17 November 2026</dd></div>
+                  <div><dt>Competition</dt><dd>Kompetisi Mahasiswa Muhammadiyah (KMM) AST-PTMA</dd></div>
+                  <div><dt>Result</dt><dd>Gold medal</dd></div>
+                  <div><dt>Project</dt><dd><a href="https://github.com/munggar/WarungPintar" target="_blank" rel="noopener noreferrer">WarungPintar on GitHub ↗</a></dd></div>
+                </dl>
+              </template>
+            </article>
+            <article class="recognition-item">
+              <span class="mono micro">23 DEC 2026</span>
+              <div><h3>SEMIFINALIST - STACK GDGOC ITB HACKATHON</h3><p>Participated with Team CodeMu.</p></div>
+              <template data-detail="Recognition">
+                <p>I reached the semifinals of the STACK hackathon with Team CodeMu.</p>
+                <dl>
+                  <div><dt>Date</dt><dd>23 December 2026</dd></div>
+                  <div><dt>Event</dt><dd>STACK GDGOC ITB Hackathon</dd></div>
+                  <div><dt>Team</dt><dd>CodeMu</dd></div>
+                  <div><dt>Result</dt><dd>Semifinalist</dd></div>
+                </dl>
+              </template>
+            </article>
+            <article class="recognition-item">
+              <span class="mono micro">SMK</span>
+              <div><h3>CODING TEAM LEAD</h3><p>Led a five-member team in a vocational high school coding competition.</p></div>
+              <template data-detail="Recognition">
+                <p>I led a team of five students in a coding competition while studying software engineering at vocational high school.</p>
+                <dl>
+                  <div><dt>Role</dt><dd>Team lead</dd></div>
+                  <div><dt>Team size</dt><dd>5 students</dd></div>
+                  <div><dt>Level</dt><dd>Vocational high school (SMK)</dd></div>
+                </dl>
+              </template>
+            </article>
           </div>
           <div class="recognition-note"><span class="mono micro">A CONSTANT PRACTICE</span><strong>LEARN.<br>BUILD.<br>REPEAT<span>.</span></strong></div>
         </div>
@@ -255,14 +349,103 @@
         <p class="section-intro-copy">Curiosity is part of the job. These programs and activities have helped broaden my perspective across AI, product design, Web3, and technology.</p>
       </div>
       <div class="learning-grid">
-        <article class="learning-card motion-card"><span class="mono micro">SEP 2026</span><h3>AGENTIC AI HACKATHON - ONLINE WORKSHOP</h3><p>Sokrates (Powered by AWS).</p></article>
-        <article class="learning-card motion-card"><span class="mono micro">2026</span><h3>I-FEST X BOOTCAMP</h3><p>Web3, Smart Contract, MetaMask, Remix IDE, Testnet, NFT, and Wallet Integration. Competency score: 80–100.</p></article>
-        <article class="learning-card motion-card"><span class="mono micro">2026</span><h3>MULTIMEDIA IN ACTION (MIA)</h3><p>UI/UX In Action track, KSM Multimedia UPN Veteran Jakarta.</p></article>
-        <article class="learning-card motion-card"><span class="mono micro">AUG 2024</span><h3>GENERATIVE AI WEBINAR</h3><p>ChatGPT, Google Gemini, and Google Cloud - STI UHAMKA.</p></article>
-        <article class="learning-card motion-card"><span class="mono micro">APR 2026</span><h3>INDUSTRY VISIT - JAKARTA SMART CITY</h3><p>Explored network security implementation.</p></article>
-        <article class="learning-card motion-card"><span class="mono micro">SEP 2024</span><h3>HR WEBINAR - BEHAVIORAL EVENT INTERVIEW</h3><p>PT Wahana Insan Prima.</p></article>
-        <article class="learning-card motion-card"><span class="mono micro">SEP 2024</span><h3>NATIONAL MOVEMENT FOR SELF-CENSORSHIP CULTURE</h3><p>Indonesian Film Censorship Institute - 2-hour training.</p></article>
-        <article class="learning-card motion-card"><span class="mono micro">2026</span><h3>GEBYAR RAMADAN KEUANGAN SYARIAH</h3><p>Financial literacy talkshow participant, PT Bank Syariah Indonesia.</p></article>
+        <article class="learning-card">
+          <span class="mono micro">SEP 2026</span>
+          <h3>AGENTIC AI HACKATHON - ONLINE WORKSHOP</h3><p>Sokrates (Powered by AWS).</p>
+          <template data-detail="Learning">
+            <p>I joined the online workshop for the 2026 Agentic AI Hackathon.</p>
+            <dl>
+              <div><dt>Date</dt><dd>11 September 2026</dd></div>
+              <div><dt>Program</dt><dd>Sokrates, powered by AWS</dd></div>
+              <div><dt>Topic</dt><dd>Agentic AI</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="learning-card">
+          <span class="mono micro">2026</span>
+          <h3>I-FEST X BOOTCAMP</h3><p>Web3, Smart Contract, MetaMask, Remix IDE, Testnet, NFT, and Wallet Integration. Competency score: 80–100.</p>
+          <template data-detail="Learning">
+            <p>The bootcamp covered how smart contracts work on a test network and how a Web3 application connects to a wallet.</p>
+            <dl>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Topics</dt><dd>Smart contracts, testnets, NFTs and wallet integration</dd></div>
+              <div><dt>Tools</dt><dd>MetaMask and Remix IDE</dd></div>
+              <div><dt>Competency score</dt><dd>80–100</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="learning-card">
+          <span class="mono micro">2026</span>
+          <h3>MULTIMEDIA IN ACTION (MIA)</h3><p>UI/UX In Action track, KSM Multimedia UPN Veteran Jakarta.</p>
+          <template data-detail="Learning">
+            <p>I took part in the UI/UX In Action track of Multimedia In Action.</p>
+            <dl>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Track</dt><dd>UI/UX In Action (UIA)</dd></div>
+              <div><dt>Organizer</dt><dd>KSM Multimedia, UPN Veteran Jakarta</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="learning-card">
+          <span class="mono micro">AUG 2024</span>
+          <h3>GENERATIVE AI WEBINAR</h3><p>ChatGPT, Google Gemini, and Google Cloud - STI UHAMKA.</p>
+          <template data-detail="Learning">
+            <p>The webinar introduced generative AI tools and Google Cloud.</p>
+            <dl>
+              <div><dt>Date</dt><dd>15 August 2024</dd></div>
+              <div><dt>Organizer</dt><dd>STI study program, UHAMKA</dd></div>
+              <div><dt>Tools</dt><dd>ChatGPT, Google Gemini and Google Cloud</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="learning-card">
+          <span class="mono micro">APR 2026</span>
+          <h3>INDUSTRY VISIT - JAKARTA SMART CITY</h3><p>Explored network security implementation.</p>
+          <template data-detail="Learning">
+            <p>I visited Jakarta Smart City to learn how it puts network security measures into practice.</p>
+            <dl>
+              <div><dt>Date</dt><dd>29 April 2026</dd></div>
+              <div><dt>Host</dt><dd>Jakarta Smart City</dd></div>
+              <div><dt>Focus</dt><dd>Network security implementation</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="learning-card">
+          <span class="mono micro">SEP 2024</span>
+          <h3>HR WEBINAR - BEHAVIORAL EVENT INTERVIEW</h3><p>PT Wahana Insan Prima.</p>
+          <template data-detail="Learning">
+            <p>I attended an HR webinar on behavioral event interviews, a method that asks candidates to describe how they handled specific situations in the past.</p>
+            <dl>
+              <div><dt>Date</dt><dd>13 September 2024</dd></div>
+              <div><dt>Organizer</dt><dd>PT Wahana Insan Prima</dd></div>
+              <div><dt>Topic</dt><dd>Behavioral Event Interview (BEI)</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="learning-card">
+          <span class="mono micro">SEP 2024</span>
+          <h3>NATIONAL MOVEMENT FOR SELF-CENSORSHIP CULTURE</h3><p>Indonesian Film Censorship Institute - 2-hour training.</p>
+          <template data-detail="Learning">
+            <p>I joined a training session on Gerakan Nasional Budaya Sensor Mandiri, Indonesia’s national initiative for self-censorship in film viewing.</p>
+            <dl>
+              <div><dt>Date</dt><dd>9 September 2024</dd></div>
+              <div><dt>Organizer</dt><dd>Lembaga Sensor Film Republik Indonesia</dd></div>
+              <div><dt>Duration</dt><dd>2 hours</dd></div>
+            </dl>
+          </template>
+        </article>
+        <article class="learning-card">
+          <span class="mono micro">2026</span>
+          <h3>GEBYAR RAMADAN KEUANGAN SYARIAH</h3><p>Financial literacy talkshow participant, PT Bank Syariah Indonesia.</p>
+          <template data-detail="Learning">
+            <p>I attended the Islamic financial literacy talk show at Gebyar Ramadan Keuangan Syariah.</p>
+            <dl>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Organizer</dt><dd>PT Bank Syariah Indonesia</dd></div>
+              <div><dt>Topic</dt><dd>Islamic financial literacy</dd></div>
+            </dl>
+          </template>
+        </article>
       </div>
       <div class="language-strip">
         <span class="mono micro">LANGUAGES</span>
@@ -291,6 +474,17 @@
       </div>
     </section>
   </main>
+
+  <dialog class="detail-dialog" id="card-dialog" aria-labelledby="detail-title" data-lenis-prevent>
+    <div class="detail-toolbar">
+      <span class="detail-kind mono"></span>
+      <button type="button" class="detail-close" aria-label="Close details" autofocus>×</button>
+    </div>
+    <div class="detail-body">
+      <h2 id="detail-title"></h2>
+      <div class="detail-content"></div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <a class="brand" href="#home">MF<span>.</span></a>
