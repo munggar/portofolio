@@ -277,14 +277,14 @@
       start: "top 88%",
       end: "bottom top",
       onEnter: () => revealWords(words, false, index === 0 ? 0.18 : 0),
-      onEnterBack: () => revealWords(words, true)
+      onEnterBack: () => revealWords(words, true, 0.5)
     });
   });
 
   // Direction-aware reveals for supporting text and content cards.
   // A fresh tween is created on every viewport entry so the element can
   // reveal from below on downward scroll and from above on upward scroll.
-  const revealElement = (element, fromTop) => {
+  const revealElement = (element, fromTop, delay = 0) => {
     // Keyboard users can reach a card before it crosses the reveal threshold.
     if (element.matches(":focus-within")) return;
     gsap.killTweensOf(element);
@@ -294,6 +294,7 @@
         y: 0,
         autoAlpha: 1,
         duration: 0.72,
+        delay,
         ease: "power3.out",
         overwrite: "auto"
       }
@@ -326,7 +327,7 @@
         start: "top 91%",
         end: "bottom top",
         onEnter: () => revealElement(element, false),
-        onEnterBack: () => revealElement(element, true)
+        onEnterBack: () => revealElement(element, true, 0.5)
       });
     });
   });
