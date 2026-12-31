@@ -19,10 +19,14 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.3.32/dist/lenis.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">SKIP TO CONTENT</a>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span>VIEW</span></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <header class="site-header" id="site-header">
     <a class="brand" href="#home" aria-label="Munggar Fajar Muharram">MF<span>.</span></a>
@@ -53,8 +57,8 @@
           <p class="hero-lead">I build backend systems, connect data, and integrate AI into useful applications.</p>
           <p class="hero-support">Focused on AI Engineering and Backend Development - turning complex ideas into practical, reliable systems.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#work">EXPLORE MY WORK <span>↘</span></a>
-            <a class="button button-outline" href="#contact">LET'S CONNECT <span>↗</span></a>
+            <a class="button button-primary" href="#work">EXPLORE MY WORK <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
+            <a class="button button-outline" href="#contact">LET'S CONNECT <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
           </div>
           <div class="hero-bottom-meta mono micro">
             <span>UHAMKA / SYSTEMS TECHNOLOGY</span>
@@ -104,35 +108,35 @@
       <div class="expertise-grid">
         <article class="expertise-card motion-card" data-motion-card>
           <span class="card-index mono micro">01 / INTELLIGENCE</span>
-          <div class="card-symbol symbol-orbit" aria-hidden="true"><span></span><i></i></div>
+          <div class="card-symbol" aria-hidden="true"><i data-lucide="brain-circuit"></i></div>
           <h3 class="split-words">AI & DATA</h3>
           <p>AI Integration, Retrieval-Augmented Generation (RAG), document processing, and connecting AI capabilities to application workflows.</p>
           <div class="tag-row"><span>AI INTEGRATION</span><span>RAG</span><span>DOCUMENT AI</span></div>
         </article>
         <article class="expertise-card motion-card" data-motion-card>
           <span class="card-index mono micro">02 / ENGINEERING</span>
-          <div class="card-symbol symbol-code" aria-hidden="true">&lt;/&gt;</div>
+          <div class="card-symbol" aria-hidden="true"><i data-lucide="code-2"></i></div>
           <h3 class="split-words">BACKEND & API</h3>
           <p>Building application logic, service layers, API integrations, authentication flows, and backend features.</p>
           <div class="tag-row"><span>LARAVEL</span><span>PHP</span><span>REST API</span><span>DENO</span></div>
         </article>
         <article class="expertise-card motion-card" data-motion-card>
           <span class="card-index mono micro">03 / FOUNDATIONS</span>
-          <div class="card-symbol symbol-database" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="card-symbol" aria-hidden="true"><i data-lucide="database"></i></div>
           <h3 class="split-words">DATABASE</h3>
           <p>Relational database design, data modeling, query workflows, and managing application data consistently.</p>
           <div class="tag-row"><span>POSTGRESQL</span><span>MYSQL</span></div>
         </article>
         <article class="expertise-card motion-card" data-motion-card>
           <span class="card-index mono micro">04 / LANGUAGES</span>
-          <div class="card-symbol symbol-brackets" aria-hidden="true">{ }</div>
+          <div class="card-symbol" aria-hidden="true"><i data-lucide="braces"></i></div>
           <h3 class="split-words">PROGRAMMING</h3>
           <p>Working with PHP and JavaScript, using TypeScript in modern backend workflows, and actively developing Python skills.</p>
           <div class="tag-row"><span>PHP</span><span>PYTHON</span><span>JAVASCRIPT</span><span>TYPESCRIPT</span></div>
         </article>
         <article class="expertise-card motion-card" data-motion-card>
           <span class="card-index mono micro">05 / DELIVERY</span>
-          <div class="card-symbol symbol-deploy" aria-hidden="true"><span>↗</span></div>
+          <div class="card-symbol" aria-hidden="true"><i data-lucide="workflow"></i></div>
           <h3 class="split-words">DEPLOYMENT & TOOLS</h3>
           <p>Deploying and maintaining backend applications, collaborating through version control, and organizing operational data.</p>
           <div class="tag-row"><span>RENDER</span><span>GIT</span><span>GITHUB</span><span>EXCEL</span></div>
@@ -147,7 +151,7 @@
         <p class="section-intro-copy">A selection of collaborative and independent projects. My contribution is centered on backend development, data, AI integration, and deployment.</p>
       </div>
       <div class="project-list">
-        <article class="project-card motion-card" data-motion-card>
+        <article class="project-card motion-card" data-motion-card data-cursor="VIEW">
           <div class="project-number mono micro">PROJECT / 01</div>
           <div class="project-body">
             <div class="project-title-wrap">
@@ -273,11 +277,11 @@
         </div>
         <div class="contact-copy">
           <p class="large-copy">I'm open to AI Engineering and Backend Development internship opportunities, meaningful collaborations, and conversations about technology.</p>
-          <a class="button button-primary" href="mailto:munggar.fajarm@uhamka.ac.id">EMAIL MUNGGAR <span>↗</span></a>
+          <a class="button button-primary" href="mailto:munggar.fajarm@uhamka.ac.id" data-cursor="EMAIL">EMAIL MUNGGAR <span>↗</span></a>
         </div>
       </div>
       <div class="contact-details">
-        <a href="mailto:munggar.fajarm@uhamka.ac.id"><span class="mono micro">EMAIL</span><strong>MUNGGAR.FAJARM@UHAMKA.AC.ID</strong><i>↗</i></a>
+        <a href="mailto:munggar.fajarm@uhamka.ac.id"><span class="mono micro">EMAIL</span><strong>MUNGGAR.FAJARM@UHAMKA.AC.ID</strong><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
         <a href="tel:+6281572014163"><span class="mono micro">PHONE</span><strong>+62 815 7201 4163</strong><i>↗</i></a>
         <a href="https://github.com/munggar" target="_blank" rel="noopener noreferrer"><span class="mono micro">GITHUB</span><strong>GITHUB.COM/MUNGGAR</strong><i>↗</i></a>
         <div><span class="mono micro">LOCATION</span><strong>JAKARTA, INDONESIA</strong></div>
@@ -288,7 +292,7 @@
   <footer class="site-footer">
     <a class="brand" href="#home">MF<span>.</span></a>
     <span class="mono micro">© <span id="year">2026</span> MUNGGAR FAJAR MUHARRAM</span>
-    <a class="mono micro back-top" href="#home">BACK TO TOP ↑</a>
+    <a class="mono micro back-top" href="#home">BACK TO TOP <i data-lucide="arrow-up" aria-hidden="true"></i></a>
   </footer>
 </body>
 </html>
