@@ -58,7 +58,7 @@ button { color: inherit; }
   top: 0;
   left: 0;
   right: 0;
-  height: 66px;
+  height: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -113,7 +113,7 @@ button { color: inherit; }
 .book-viewport {
   position: fixed;
   z-index: 1;
-  inset: 82px 0 74px;
+  inset: 94px 0 90px;
   display: grid;
   place-items: center;
   perspective: 2200px;
@@ -121,9 +121,9 @@ button { color: inherit; }
 }
 .book-stack {
   position: relative;
-  width: min(1390px, calc(100vw - 108px));
+  width: min(92vw, 1900px);
   height: 100%;
-  max-height: 850px;
+  max-height: none;
   transform-style: preserve-3d;
   filter: drop-shadow(0 28px 38px rgba(0,0,0,.42));
 }
@@ -235,17 +235,17 @@ button { color: inherit; }
   line-height: .88;
   text-transform: uppercase;
 }
-.display-title { font-size: clamp(57px,7.1vw,102px); }
+.display-title { font-size: clamp(57px,7.1vw,112px); }
 .display-title span, .page-title span, .project-title span, .contact-title span { color: #8b7966; }
 .display-title em { color: var(--ember); font-style: normal; }
 .page-title { font-size: clamp(43px,5.4vw,75px); }
 .project-title { font-size: clamp(43px,6vw,82px); }
 .contact-title { font-size: clamp(50px,6.8vw,96px); }
 .intro-copy, .large-copy {
-  max-width: 560px;
+  max-width: 620px;
   margin: 23px 0 0;
   color: #30241a;
-  font-size: clamp(17px,1.85vw,25px);
+  font-size: clamp(17px,2vw,32px);
   line-height: 1.25;
   letter-spacing: -.025em;
 }
@@ -298,8 +298,9 @@ button { color: inherit; }
 .portrait-label { display: flex; justify-content: space-between; margin-bottom: 10px; color: #887966; font-size: 8px; letter-spacing: .1em; }
 .portrait-frame {
   position: relative;
-  width: min(100%, 360px);
-  height: min(51vh, 430px);
+  width: min(100%, 520px);
+  aspect-ratio: 1.27 / 1;
+  height: auto;
   align-self: center;
   margin: 0;
   overflow: hidden;
@@ -577,7 +578,7 @@ button { color: inherit; }
   right: 0;
   bottom: 0;
   left: 0;
-  height: 62px;
+  height: 82px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -630,7 +631,7 @@ button { color: inherit; }
   position: fixed;
   z-index: 80;
   right: 18px;
-  bottom: 73px;
+  bottom: 92px;
   color: rgba(255,237,215,.32);
   font-size: 7px;
   letter-spacing: .1em;
