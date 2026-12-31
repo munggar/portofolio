@@ -272,6 +272,8 @@ img { display: block; max-width: 100%; }
 .back-top:hover { color: var(--ember); }
 
 .word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+/* Keep the final glyph fully visible inside the animated hero word masks. */
+.hero-title .word-mask { padding-right: .12em; margin-right: -.12em; }
 .word-inner { display: inline-block; will-change: transform, opacity; }
 .split-words { overflow-wrap: normal; }
 .motion-card { transform-style: preserve-3d; will-change: transform, opacity; }
