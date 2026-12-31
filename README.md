@@ -1,19 +1,17 @@
 # Munggar Fajar Muharram — Portfolio
 
-Personal portfolio built with a darkroom editorial visual system based on `DESIGN.md`.
+Editorial portfolio website for AI Engineering and Backend Development.
 
 ## Stack
-- HTML
-- CSS
-- Vanilla JavaScript
+- HTML, CSS, Vanilla JavaScript
+- GSAP + ScrollTrigger for scroll-based word reveals and card motion
+- Lenis for smooth scrolling
 
-## Replace the profile silhouette
-Replace `public/images/profile-placeholder.svg` with your personal portrait (for example `public/images/munggar-photo.jpg`), then change the image source in `public/index.html` to `images/munggar-photo.jpg`.
-
-A 3:4 portrait image is recommended.
+## Profile photo
+The hero uses \`public/images/munggar-profile.webp\`, based on the portrait supplied by Munggar.
 
 ## Run locally
-Open `public/index.html` with a static server or Live Server.
+Open \`public/index.html\` with Live Server or any static file server.
 
 ## Deployment
-The Vercel project root is configured to `public`, so the deployed website is served from the updated files inside that directory.
+The Vercel project root is configured to \`public\`.
