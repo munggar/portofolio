@@ -1014,3 +1014,48 @@ html, body {
 @media (max-width: 380px) {
   .paper-columns { inset: 40px 12px 34px 49px !important; }
 }
+
+
+/* CONTENT-FIT LAYER — keep every line inside its own physical page. */
+.paper-columns {
+  --page-fit: 1;
+  transform: scale(var(--page-fit));
+  transform-origin: top center;
+  will-change: transform;
+}
+.paper-column,
+.paper-column > * {
+  min-width: 0;
+}
+.paper-column h2,
+.paper-column h3,
+.paper-column p,
+.paper-column a,
+.paper-column strong {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.paper-column p,
+.paper-column li {
+  text-wrap: pretty;
+}
+@media (max-height: 700px) and (min-width: 641px) {
+  .paper-running-head { top: 15px !important; }
+  .paper-running-foot { bottom: 13px !important; }
+  .paper-columns { inset: 48px clamp(26px,4.1vw,76px) 46px !important; }
+}
+@media (max-width: 640px) and (max-height: 740px) {
+  .paper-running-head { top: 9px !important; }
+  .paper-running-foot { bottom: 8px !important; }
+  .paper-columns { inset: 34px 13px 29px 49px !important; }
+  .portrait-frame { height: clamp(88px,18vh,128px); }
+  .cover-footnote { margin-top: 6px; }
+  .timeline-item, .award-row, .cert-row { padding-top: 5px; padding-bottom: 5px; }
+  .education-row { padding-top: 5px; padding-bottom: 5px; }
+  .cert-list { margin-top: 5px; }
+}
+@media (max-width: 360px) {
+  .paper-columns { inset: 32px 10px 27px 47px !important; }
+  .display-title { font-size: 36px; }
+  .paper-running-head, .paper-running-foot { font-size: 5.5px; }
+}
