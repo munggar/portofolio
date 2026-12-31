@@ -300,3 +300,224 @@ button { font: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* --------------------------------------------------------------------------
+   BOOK-IN-MOTION — editorial page crease and tactile interaction
+   -------------------------------------------------------------------------- */
+html { scroll-behavior: auto; }
+body { overscroll-behavior-y: none; }
+main > .section-void {
+  isolation: isolate;
+  transform-style: preserve-3d;
+  perspective: 1800px;
+  --fold-strength: .16;
+}
+main > .section-void::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--fold-strength);
+  background:
+    linear-gradient(90deg,
+      transparent calc(50% - 19px),
+      rgba(0,0,0,.11) calc(50% - 4px),
+      rgba(255,237,215,.11) 50%,
+      rgba(0,0,0,.18) calc(50% + 4px),
+      transparent calc(50% + 24px));
+  mix-blend-mode: screen;
+}
+main > .section-void::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 13px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.16));
+}
+main > .section-void > * { position: relative; z-index: 1; }
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .09em;
+  margin-bottom: -.09em;
+  white-space: pre;
+}
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.project {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  padding-right: 12px;
+  padding-left: 12px;
+  margin-right: -12px;
+  margin-left: -12px;
+  border-radius: 3px;
+  transition: background-color .3s ease, border-color .3s ease;
+  will-change: transform;
+}
+.project:hover { background: rgba(56,36,22,.18); }
+.expertise-item, .journey-entry, .recognition-entry, .certification-entry {
+  transform-origin: center center;
+}
+.expertise-item h3, .project-main h3, .journey-entry h3,
+.recognition-entry h3, .education-entry h3 {
+  transition: color .25s ease;
+}
+.project:hover .project-main h3,
+.expertise-item:hover h3,
+.journey-entry:hover h3,
+.recognition-entry:hover h3 { color: var(--cream); }
+.text-link span { display: inline-block; }
+
+/* A transient paper leaf covers each chapter boundary and folds at its spine. */
+.page-turn-overlay {
+  position: fixed;
+  z-index: 120;
+  inset: 76px 0 0;
+  perspective: 1900px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.page-turn-sheet {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  backface-visibility: visible;
+  box-shadow: 18px 0 55px rgba(0,0,0,.42), 0 18px 50px rgba(0,0,0,.22);
+}
+.page-turn-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.page-turn-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(26px,5.2vw,86px);
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 73% 45%, rgba(108,95,81,.19), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(255,237,215,.014) 0 1px, transparent 1px 5px),
+    linear-gradient(112deg, #1c1008 0%, #100904 48%, #24160d 100%);
+}
+.page-turn-front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 58px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.35), rgba(255,237,215,.08), transparent);
+}
+.page-turn-front::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.24));
+}
+.page-turn-back {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: clamp(26px,5.2vw,86px);
+  transform: rotateY(180deg);
+  color: rgba(255,237,215,.56);
+  background:
+    repeating-linear-gradient(0deg, rgba(255,237,215,.018) 0 1px, transparent 1px 5px),
+    linear-gradient(105deg, #24170e, #130b06 56%, #0c0704);
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.turn-top, .turn-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: rgba(255,237,215,.46);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.turn-title {
+  max-width: 900px;
+  color: var(--cream);
+  font-size: clamp(38px,8vw,112px);
+  font-weight: 500;
+  letter-spacing: -.075em;
+  line-height: .9;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.turn-title span { color: var(--driftwood); }
+.book-progress {
+  position: fixed;
+  z-index: 105;
+  right: var(--gutter);
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--driftwood);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+.book-progress-track {
+  width: 54px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--cork);
+}
+.book-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (max-width: 640px) {
+  .page-turn-overlay { inset-top: 66px; inset: 66px 0 0; perspective: 1050px; }
+  .page-turn-front, .page-turn-back { padding: 25px 22px; }
+  .page-turn-front::before { width: 30px; }
+  .turn-top, .turn-bottom { font-size: 7px; }
+  .turn-title { font-size: clamp(38px,11vw,66px); }
+  .book-progress { right: var(--gutter); bottom: 12px; font-size: 7px; }
+  .book-progress-track { width: 38px; }
+  main > .section-void::before {
+    opacity: .1;
+    background: linear-gradient(90deg, transparent 49.6%, rgba(255,237,215,.06) 50%, transparent 50.4%);
+  }
+  main > .section-void::after { width: 5px; opacity: .5; }
+}
+@media (hover: none), (max-width: 640px) {
+  .project:hover { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-turn-overlay, .book-progress { display: none !important; }
+  .word-mask { overflow: visible; }
+  .word-inner { transform: none !important; opacity: 1 !important; }
+}
