@@ -332,7 +332,36 @@
     });
   });
 
+  // Lightweight motion follows the pointer on cards with a fine pointer.
+  // Full-card buttons keep their click target stable while the card lifts.
   if (finePointer) {
+    gsap.utils.toArray(".expertise-card, .project-card, .timeline-item, .recognition-item, .learning-card").forEach((card) => {
+      const tiltX = gsap.quickTo(card, "rotationX", { duration: 0.45, ease: "power2.out" });
+      const tiltY = gsap.quickTo(card, "rotationY", { duration: 0.45, ease: "power2.out" });
+      gsap.set(card, { transformPerspective: 1100, transformOrigin: "center center" });
+
+      card.addEventListener("pointerenter", () => {
+        gsap.to(card, { y: -4, duration: 0.28, ease: "power2.out", overwrite: "auto" });
+      });
+      card.addEventListener("pointermove", (event) => {
+        if (event.target.closest("a, button")) {
+          tiltX(0);
+          tiltY(0);
+          return;
+        }
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        tiltX(-y * 1.4);
+        tiltY(x * 1.4);
+      });
+      card.addEventListener("pointerleave", () => {
+        tiltX(0);
+        tiltY(0);
+        gsap.to(card, { y: 0, duration: 0.38, ease: "power3.out", overwrite: "auto" });
+      });
+    });
+
     gsap.utils.toArray(".button, .quiet-link").forEach((link) => {
       link.addEventListener("pointerenter", () => gsap.to(link, { y: -2, duration: 0.2, ease: "power2.out" }));
       link.addEventListener("pointerleave", () => gsap.to(link, { y: 0, duration: 0.25, ease: "power2.out" }));

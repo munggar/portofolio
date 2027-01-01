@@ -297,6 +297,37 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); }
 .project-link { position: relative; z-index: 2; min-height: 44px; padding: 0; font-size: 10px; }
 .project-footer .tag-row { margin-top: 0; }
 .project-footer .tag-row span { font-size: 9px; color: #b8a28f; }
+
+/* Responsive hover feedback complements the GSAP card motion. */
+.expertise-card,
+.project-card,
+.timeline-item,
+.recognition-item,
+.learning-card {
+  transition: background-color .24s ease, border-color .24s ease, color .24s ease, box-shadow .24s ease;
+}
+.timeline-item h3,
+.recognition-item h3,
+.project-title,
+.card-symbol {
+  transition: color .24s ease, transform .24s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .expertise-card:hover { background: #21150d; box-shadow: inset 0 1px 0 rgba(255,237,215,.12); }
+  .expertise-card:hover .card-symbol { color: #ff8544; transform: translateY(-2px) scale(1.035); }
+  .project-card:hover .project-title { color: #ffc198; }
+  .timeline-item:hover { background: rgba(255,237,215,.025); }
+  .timeline-item:hover h3,
+  .recognition-item:hover h3 { color: #ffc198; }
+  .learning-card:hover { background: #21150d; box-shadow: inset 0 1px 0 rgba(255,237,215,.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .expertise-card, .project-card, .timeline-item, .recognition-item, .learning-card,
+  .timeline-item h3, .recognition-item h3, .project-title, .card-symbol {
+    transition: none !important;
+  }
+}
+
 @media (hover: hover) {
   .detail-trigger:hover { color: #ff914e; }
   .learning-card.has-details:hover { background: #21150d; }
