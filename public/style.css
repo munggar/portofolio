@@ -881,3 +881,22 @@ body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button 
     animation-duration: .01ms !important;
   }
 }
+
+
+/* Gentle focus cue while the language text resolves. */
+.language-transitioning .language-toggle {
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px rgba(220,80,0,.09);
+}
+.language-toggle .language-current {
+  display: inline-block;
+  transition: opacity 280ms var(--ease-smooth), transform 420ms var(--ease-smooth);
+}
+.language-transitioning .language-toggle .language-current {
+  transform: translateY(-1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .language-transitioning .language-toggle {
+    box-shadow: none;
+  }
+}
