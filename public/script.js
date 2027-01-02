@@ -183,14 +183,14 @@
           const targetChars = Array.from(translated);
           node.nodeValue = targetChars.map((character) =>
             /[\p{L}\p{N}]/u.test(character)
-              ? alphabetScrambleCharacter()
+              ? alphabetScrambleCharacter(character)
               : character
           ).join("");
           changedText.push({
             node,
             target: translated,
             targetChars,
-            duration: Math.min(760, Math.max(380, 360 + targetChars.length * 5))
+            duration: Math.min(1050, Math.max(640, 560 + targetChars.length * 7))
           });
         } else {
           node.nodeValue = translated;
@@ -224,8 +224,10 @@
   };
 
   // A reusable glyph helper keeps the initial scramble state lightweight.
-  function alphabetScrambleCharacter() {
-    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&*+?";
+  function alphabetScrambleCharacter(character = "A") {
+    const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const isLower = character === character.toLocaleLowerCase();
+    const alphabet = (isLower ? letters.toLowerCase() : letters) + "23456789";
     return alphabet[Math.floor(Math.random() * alphabet.length)];
   }
   const detectLanguage = () => {
