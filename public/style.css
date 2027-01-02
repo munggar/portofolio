@@ -347,6 +347,49 @@ html.detail-open, .detail-open body { overflow: hidden; overscroll-behavior: non
   background: #190f09; color: var(--cream); border: 1px solid #58412f;
   box-shadow: 0 18px 80px rgba(0,0,0,.52);
 }
+.detail-dialog[open]:not(.is-closing) {
+  animation: detail-dialog-in .48s cubic-bezier(.2,.8,.2,1) both;
+  will-change: opacity, transform;
+}
+.detail-dialog.is-closing {
+  animation: detail-dialog-out .32s cubic-bezier(.4,0,.8,.2) both;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.detail-dialog[open]::backdrop {
+  animation: detail-backdrop-in .36s ease both;
+}
+.detail-dialog.is-closing::backdrop {
+  animation: detail-backdrop-out .3s ease both;
+}
+.detail-dialog.is-opening .detail-toolbar,
+.detail-dialog.is-opening .detail-body > * {
+  animation: detail-content-in .46s cubic-bezier(.2,.8,.2,1) both;
+}
+.detail-dialog.is-opening .detail-toolbar { animation-delay: .06s; }
+.detail-dialog.is-opening .detail-body > h2 { animation-delay: .1s; }
+.detail-dialog.is-opening .detail-body > .detail-content { animation-delay: .15s; }
+
+@keyframes detail-dialog-in {
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(.965); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes detail-dialog-out {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 18px, 0) scale(.975); }
+}
+@keyframes detail-backdrop-in {
+  from { background: rgba(10,6,3,0); backdrop-filter: blur(0); }
+  to { background: rgba(10,6,3,.78); backdrop-filter: blur(10px); }
+}
+@keyframes detail-backdrop-out {
+  from { background: rgba(10,6,3,.78); backdrop-filter: blur(10px); }
+  to { background: rgba(10,6,3,0); backdrop-filter: blur(0); }
+}
+@keyframes detail-content-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
 .detail-dialog.project-detail { width: min(780px, calc(100% - 24px)); }
 .detail-dialog::backdrop {
   background: rgba(10,6,3,.78);
@@ -416,6 +459,17 @@ html.detail-open, .detail-open body { overflow: hidden; overscroll-behavior: non
 .detail-gallery span { display: block; padding-top: 7px; font: 11px/1.4 var(--mono); }
 .detail-content .project-link {
   margin-top: 24px; padding: 0 16px; border: 1px solid #aa7652; font-size: 11px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-dialog[open]:not(.is-closing),
+  .detail-dialog.is-closing,
+  .detail-dialog[open]::backdrop,
+  .detail-dialog.is-closing::backdrop,
+  .detail-dialog.is-opening .detail-toolbar,
+  .detail-dialog.is-opening .detail-body > * {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+  }
 }
 @media (max-width: 560px) {
   .detail-content { font-size: 14px; }
