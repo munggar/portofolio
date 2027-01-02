@@ -90,7 +90,6 @@
     const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&*+?";
     activeScrambleRecords = records;
     const startedAt = performance.now();
-    const totalSpan = Math.min(180, records.length * 1.1);
     const frame = (now) => {
       const elapsed = now - startedAt;
       let pending = false;
@@ -110,7 +109,7 @@
 
         for (let i = 0; i < chars.length; i++) {
           const character = chars[i];
-          if (i < revealCount || !/[\\p{L}\\p{N}]/u.test(character)) {
+          if (i < revealCount || !/[\p{L}\p{N}]/u.test(character)) {
             output += character;
           } else {
             output += alphabet[Math.floor(Math.random() * alphabet.length)];
@@ -165,7 +164,7 @@
         if (animate && !reducedMotion) {
           const targetChars = Array.from(translated);
           node.nodeValue = targetChars.map((character) =>
-            /[\\p{L}\\p{N}]/u.test(character)
+            /[\p{L}\p{N}]/u.test(character)
               ? alphabetScrambleCharacter()
               : character
           ).join("");
