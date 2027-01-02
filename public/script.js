@@ -79,6 +79,7 @@
     const lang = language === "id" ? "id" : "en";
     document.documentElement.lang = lang;
     document.documentElement.dataset.language = lang;
+    document.title = lang === "id" ? "Munggar Fajar Muharram - AI Engineer / Backend Developer" : "Munggar Fajar Muharram - AI Engineer / Backend Developer";
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -92,8 +93,8 @@
       });
       if (translated !== original) node.nodeValue = translated;
     });
-    document.querySelectorAll("[aria-label], [title], img[alt]").forEach((element) => {
-      ["aria-label", "title", "alt"].forEach((attribute) => {
+    document.querySelectorAll("[aria-label], [title], img[alt], [data-detail], [data-button-label]").forEach((element) => {
+      ["aria-label", "title", "alt", "data-detail", "data-button-label"].forEach((attribute) => {
         const value = element.getAttribute(attribute);
         if (!value) return;
         let translated = value;
