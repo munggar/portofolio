@@ -619,6 +619,65 @@
   // Lightweight motion follows the pointer on cards with a fine pointer.
   // Full-card buttons keep their click target stable while the card lifts.
   if (finePointer) {
+    // Let the hero portrait respond to the cursor position, not just hover state.
+    const portrait = document.querySelector(".hero-portrait");
+    const portraitFrame = portrait?.querySelector(".portrait-frame");
+    const portraitImage = portraitFrame?.querySelector("img");
+
+    if (portrait && portraitFrame && portraitImage) {
+      gsap.set(portraitImage, {
+        transformPerspective: 900,
+        transformOrigin: "center 62%"
+      });
+
+      const tiltX = gsap.quickTo(portraitImage, "rotationX", { duration: 0.38, ease: "power3.out" });
+      const tiltY = gsap.quickTo(portraitImage, "rotationY", { duration: 0.38, ease: "power3.out" });
+      const moveX = gsap.quickTo(portraitImage, "x", { duration: 0.4, ease: "power3.out" });
+      const moveY = gsap.quickTo(portraitImage, "y", { duration: 0.4, ease: "power3.out" });
+      const glowX = gsap.quickTo(portraitFrame, "--portrait-glow-x", { duration: 0.46, ease: "power3.out" });
+      const glowY = gsap.quickTo(portraitFrame, "--portrait-glow-y", { duration: 0.46, ease: "power3.out" });
+
+      portrait.addEventListener("pointerenter", () => {
+        portrait.classList.add("is-pointer-active");
+        gsap.to(portraitImage, {
+          scale: 1.025,
+          y: -6,
+          duration: 0.5,
+          ease: "power3.out",
+          overwrite: "auto"
+        });
+      });
+
+      portrait.addEventListener("pointermove", (event) => {
+        const rect = portraitFrame.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+
+        tiltX(-y * 5);
+        tiltY(x * 6);
+        moveX(x * 6);
+        moveY(-6 + y * 3);
+        glowX(`${x * 18}px`);
+        glowY(`${y * 14}px`);
+      });
+
+      portrait.addEventListener("pointerleave", () => {
+        portrait.classList.remove("is-pointer-active");
+        gsap.to(portraitImage, {
+          x: 0,
+          y: 0,
+          rotationX: 0,
+          rotationY: 0,
+          scale: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          overwrite: "auto"
+        });
+        glowX("0px");
+        glowY("0px");
+      });
+    }
+
     gsap.utils.toArray(".expertise-card, .project-card, .timeline-item, .recognition-item, .learning-card").forEach((card) => {
       const tiltX = gsap.quickTo(card, "rotationX", { duration: 0.58, ease: "power3.out" });
       const tiltY = gsap.quickTo(card, "rotationY", { duration: 0.58, ease: "power3.out" });

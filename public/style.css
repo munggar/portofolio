@@ -137,24 +137,30 @@ img { display: block; max-width: 100%; }
 .portrait-caption { padding-top: 13px; }
 
 @media (hover: hover) and (pointer: fine) {
+  .portrait-frame {
+    --portrait-glow-x: 0px;
+    --portrait-glow-y: 0px;
+  }
   .portrait-frame img {
-    transform-origin: center bottom;
-    transition: transform .65s cubic-bezier(.2,.75,.25,1), filter .65s ease;
+    transform-origin: center 62%;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
     will-change: transform;
+    transition: filter .45s ease;
   }
   .portrait-frame::before {
-    transition: opacity .65s ease, transform .65s cubic-bezier(.2,.75,.25,1), filter .65s ease;
+    transform: translate3d(var(--portrait-glow-x), var(--portrait-glow-y), 0);
+    transition: opacity .45s ease, filter .45s ease;
   }
-  .hero-portrait:hover .portrait-frame img {
-    transform: translateY(-7px) scale(1.025);
+  .hero-portrait.is-pointer-active .portrait-frame img {
     filter: drop-shadow(0 25px 32px rgba(0,0,0,.42)) saturate(1.04) contrast(1.04);
   }
-  .hero-portrait:hover .portrait-frame::before {
+  .hero-portrait.is-pointer-active .portrait-frame::before {
     opacity: 1;
-    transform: scale(1.08);
+    transform: translate3d(var(--portrait-glow-x), var(--portrait-glow-y), 0) scale(1.08);
     filter: blur(29px);
   }
-  .hero-portrait:hover .portrait-caption { color: var(--cream); }
+  .hero-portrait.is-pointer-active .portrait-caption { color: var(--cream); }
 }
 
 .hero-scroll { display: flex; align-items: center; justify-content: flex-end; gap: 12px; color: var(--muted); }
