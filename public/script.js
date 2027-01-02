@@ -139,19 +139,70 @@
         dialog.classList.toggle("project-detail", Boolean(projectHeading));
         document.documentElement.classList.add("detail-open");
         window.__portfolioLenis?.stop();
+        dialog.classList.remove("is-closing", "is-opening");
+        isClosing = false;
         dialog.showModal();
         dialog.scrollTop = 0;
+        // Restart the entrance sequence whenever another card opens the shared dialog.
+        void dialog.offsetWidth;
+        dialog.classList.add("is-opening");
       });
     });
 
-    dialog.querySelector(".detail-close").addEventListener("click", () => dialog.close());
+    const reducedModalMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isClosing = false;
+    let closeTimer = null;
+
+    const finishDialogClose = () => {
+      if (!dialog.open || !isClosing) return;
+      if (closeTimer !== null) window.clearTimeout(closeTimer);
+      closeTimer = null;
+      dialog.classList.remove("is-opening", "is-closing");
+      dialog.close();
+    };
+
+    const closeDialog = () => {
+      if (!dialog.open || isClosing) return;
+      isClosing = true;
+      dialog.classList.remove("is-opening");
+
+      if (reducedModalMotion) {
+        finishDialogClose();
+        return;
+      }
+
+      // Keep the native dialog open until its exit animation has finished.
+      void dialog.offsetWidth;
+      dialog.classList.add("is-closing");
+      closeTimer = window.setTimeout(finishDialogClose, 420);
+    };
+
+    dialog.addEventListener("animationend", (event) => {
+      if (event.target !== dialog) return;
+      if (event.animationName === "detail-dialog-in") {
+        dialog.classList.remove("is-opening");
+      } else if (event.animationName === "detail-dialog-out") {
+        finishDialogClose();
+      }
+    });
+
+    dialog.querySelector(".detail-close").addEventListener("click", closeDialog);
+    dialog.addEventListener("cancel", (event) => {
+      // Escape should use the same animated close path as the close button.
+      event.preventDefault();
+      closeDialog();
+    });
     dialog.addEventListener("click", (event) => {
       if (event.target !== dialog) return;
       const box = dialog.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right ||
-          event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+          event.clientY < box.top || event.clientY > box.bottom) closeDialog();
     });
     dialog.addEventListener("close", () => {
+      if (closeTimer !== null) window.clearTimeout(closeTimer);
+      closeTimer = null;
+      isClosing = false;
+      dialog.classList.remove("is-opening", "is-closing");
       document.documentElement.classList.remove("detail-open");
       window.__portfolioLenis?.start();
       content.replaceChildren();
