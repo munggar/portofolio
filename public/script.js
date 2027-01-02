@@ -87,36 +87,51 @@
       return;
     }
 
-    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&*+?";
-    activeScrambleRecords = records;
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ";
     const startedAt = performance.now();
+    const updateInterval = 46; // Stable glyph cadence prevents harsh 60fps flicker.
+    const staggerStep = records.length > 1 ? Math.min(2.2, 280 / records.length) : 0;
+    let lastGlyphUpdate = 0;
+    activeScrambleRecords = records;
+
     const frame = (now) => {
       const elapsed = now - startedAt;
+      const shouldRefreshGlyphs = now - lastGlyphUpdate >= updateInterval;
       let pending = false;
 
+      if (shouldRefreshGlyphs) lastGlyphUpdate = now;
+
       records.forEach((record, recordIndex) => {
-        const localTime = elapsed - recordIndex * 1.1;
+        const startDelay = Math.min(280, recordIndex * staggerStep);
+        const localTime = elapsed - startDelay;
+
         if (localTime <= 0) {
           pending = true;
           return;
         }
 
         const progress = Math.min(1, localTime / record.duration);
-        const eased = 1 - Math.pow(1 - progress, 2.4);
+        const eased = 1 - Math.pow(1 - progress, 3);
         const chars = record.targetChars;
         const revealCount = Math.floor(eased * chars.length);
-        let output = "";
 
-        for (let i = 0; i < chars.length; i++) {
-          const character = chars[i];
-          if (i < revealCount || !/[\p{L}\p{N}]/u.test(character)) {
-            output += character;
-          } else {
-            output += alphabet[Math.floor(Math.random() * alphabet.length)];
+        // Do not regenerate random glyphs on every display frame. The glyphs
+        // stay steady briefly, then resolve progressively into the target.
+        if (shouldRefreshGlyphs || progress >= 1) {
+          let output = "";
+          for (let i = 0; i < chars.length; i++) {
+            const character = chars[i];
+            if (i < revealCount || !/[\\p{L}\\p{N}]/u.test(character)) {
+              output += character;
+            } else {
+              const isLower = character === character.toLocaleLowerCase();
+              const glyphs = isLower ? alphabet.toLowerCase() : alphabet;
+              output += glyphs[Math.floor(Math.random() * glyphs.length)];
+            }
           }
+          record.node.nodeValue = output;
         }
 
-        record.node.nodeValue = output;
         if (progress < 1) pending = true;
         else record.node.nodeValue = record.target;
       });
@@ -126,9 +141,11 @@
       } else {
         languageScrambleFrame = 0;
         activeScrambleRecords = [];
+        document.documentElement.classList.remove("language-transitioning");
       }
     };
 
+    document.documentElement.classList.add("language-transitioning");
     languageScrambleFrame = requestAnimationFrame(frame);
   };
 
@@ -141,6 +158,7 @@
       activeScrambleRecords.forEach(({ node, target }) => { node.nodeValue = target; });
       languageScrambleFrame = 0;
       activeScrambleRecords = [];
+      document.documentElement.classList.remove("language-transitioning");
     }
 
     document.documentElement.lang = lang;
