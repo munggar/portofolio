@@ -149,8 +149,8 @@
       cursorDot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0)`;
       if (!cursorFrame) {
         cursorFrame = requestAnimationFrame(function follow() {
-          ringX += (pointerX - ringX) * 0.18;
-          ringY += (pointerY - ringY) * 0.18;
+          ringX += (pointerX - ringX) * 0.22;
+          ringY += (pointerY - ringY) * 0.22;
           cursorRing.style.transform = `translate3d(${ringX}px,${ringY}px,0)`;
           if (Math.abs(pointerX-ringX) + Math.abs(pointerY-ringY) > 0.2) cursorFrame = requestAnimationFrame(follow);
           else cursorFrame = 0;
@@ -290,7 +290,7 @@
       // Keep the native dialog open until its exit animation has finished.
       void dialog.offsetWidth;
       dialog.classList.add("is-closing");
-      closeTimer = window.setTimeout(finishDialogClose, 420);
+      closeTimer = window.setTimeout(finishDialogClose, 560);
     };
 
     dialog.addEventListener("animationend", (event) => {
@@ -363,10 +363,10 @@
       lenis = new window.Lenis({
         autoRaf: false,
         anchors: true,
-        duration: 1.12,
+        duration: 1.22,
         smoothWheel: true,
-        wheelMultiplier: 0.88,
-        touchMultiplier: 1.12,
+        wheelMultiplier: 0.82,
+        touchMultiplier: 1.05,
         syncTouch: false
       });
       window.__portfolioLenis = lenis;
@@ -424,9 +424,9 @@
         yPercent: 0,
         autoAlpha: 1,
         rotateZ: 0,
-        duration: 0.82,
-        stagger: { each: 0.055, from: fromTop ? "end" : "start" },
-        ease: "power4.out",
+        duration: 0.9,
+        stagger: { each: 0.06, from: fromTop ? "end" : "start" },
+        ease: "power3.out",
         delay,
         overwrite: "auto"
       }
@@ -460,7 +460,7 @@
       {
         y: 0,
         autoAlpha: 1,
-        duration: 0.72,
+        duration: 0.84,
         delay,
         ease: "power3.out",
         overwrite: "auto"
@@ -503,12 +503,12 @@
   // Full-card buttons keep their click target stable while the card lifts.
   if (finePointer) {
     gsap.utils.toArray(".expertise-card, .project-card, .timeline-item, .recognition-item, .learning-card").forEach((card) => {
-      const tiltX = gsap.quickTo(card, "rotationX", { duration: 0.45, ease: "power2.out" });
-      const tiltY = gsap.quickTo(card, "rotationY", { duration: 0.45, ease: "power2.out" });
+      const tiltX = gsap.quickTo(card, "rotationX", { duration: 0.58, ease: "power3.out" });
+      const tiltY = gsap.quickTo(card, "rotationY", { duration: 0.58, ease: "power3.out" });
       gsap.set(card, { transformPerspective: 1100, transformOrigin: "center center" });
 
       card.addEventListener("pointerenter", () => {
-        gsap.to(card, { y: -4, duration: 0.28, ease: "power2.out", overwrite: "auto" });
+        gsap.to(card, { y: -4, duration: 0.38, ease: "power3.out", overwrite: "auto" });
       });
       card.addEventListener("pointermove", (event) => {
         if (event.target.closest("a, button")) {
@@ -525,26 +525,32 @@
       card.addEventListener("pointerleave", () => {
         tiltX(0);
         tiltY(0);
-        gsap.to(card, { y: 0, duration: 0.38, ease: "power3.out", overwrite: "auto" });
+        gsap.to(card, { y: 0, duration: 0.52, ease: "power3.out", overwrite: "auto" });
       });
     });
 
     gsap.utils.toArray(".button, .quiet-link").forEach((link) => {
-      link.addEventListener("pointerenter", () => gsap.to(link, { y: -2, duration: 0.2, ease: "power2.out" }));
-      link.addEventListener("pointerleave", () => gsap.to(link, { y: 0, duration: 0.25, ease: "power2.out" }));
+      link.addEventListener("pointerenter", () => gsap.to(link, { y: -2, duration: 0.32, ease: "power3.out", overwrite: "auto" }));
+      link.addEventListener("pointerleave", () => gsap.to(link, { y: 0, duration: 0.42, ease: "power3.out", overwrite: "auto" }));
     });
   }
 
   // Magnetic micro-interactions on primary actions, limited to precise pointers.
   if (finePointer && !reducedMotion) {
     document.querySelectorAll(".button, .back-top").forEach((element) => {
+      const moveX = gsap.quickTo(element, "x", { duration: 0.42, ease: "power3.out" });
+      const moveY = gsap.quickTo(element, "y", { duration: 0.42, ease: "power3.out" });
       element.addEventListener("pointermove", (event) => {
         const rect = element.getBoundingClientRect();
         const dx = (event.clientX - rect.left - rect.width / 2) * 0.08;
         const dy = (event.clientY - rect.top - rect.height / 2) * 0.12;
-        gsap.to(element, { x: dx, y: dy - 2, duration: 0.25, ease: "power2.out", overwrite: true });
+        moveX(dx);
+        moveY(dy - 2);
       });
-      element.addEventListener("pointerleave", () => gsap.to(element, { x: 0, y: 0, duration: 0.45, ease: "elastic.out(1,0.45)" }));
+      element.addEventListener("pointerleave", () => {
+        moveX(0);
+        moveY(0);
+      });
     });
   }
 
