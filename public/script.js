@@ -9,6 +9,121 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+
+  // Lightweight bilingual content layer. English is the default; Indonesian is
+  // selected for Indonesian browser locales or an Indonesian device timezone.
+  const languageToggle = document.getElementById("language-toggle");
+  const languageLabel = languageToggle?.querySelector(".language-current");
+  const translations = {
+    "SKIP TO CONTENT":"LEWATI KE KONTEN",
+    "HOME":"BERANDA","ABOUT":"TENTANG","EXPERTISE":"KEAHLIAN","PROJECTS":"PROYEK","JOURNEY":"PERJALANAN","LEARNING":"PEMBELAJARAN","CONTACT":"KONTAK",
+    "PORTFOLIO / 2026":"PORTOFOLIO / 2026","PERSONAL PORTFOLIO / 2026":"PORTOFOLIO PRIBADI / 2026",
+    "AI ENGINEERING INTERN":"MAGANG AI ENGINEERING","BACKEND DEVELOPMENT":"PENGEMBANGAN BACKEND",
+    "I build backend systems, connect data, and integrate AI into useful applications.":"Saya membangun sistem backend, menghubungkan data, dan mengintegrasikan AI ke dalam aplikasi yang bermanfaat.",
+    "Focused on AI Engineering and Backend Development - turning complex ideas into practical, reliable systems.":"Berfokus pada AI Engineering dan Backend Development - mengubah ide kompleks menjadi sistem yang praktis dan andal.",
+    "EXPLORE MY WORK":"JELAJAHI PROYEK","LET'S CONNECT":"HUBUNGI SAYA","SCROLL TO EXPLORE":"GULIR UNTUK MENJELAJAHI",
+    "UHAMKA / SYSTEMS TECHNOLOGY":"UHAMKA / SISTEM TEKNOLOGI","CURRENT GPA":"IPK SAAT INI","SELECTED PROJECTS":"PROYEK PILIHAN",
+    "01 / ABOUT":"01 / TENTANG","A LITTLE CONTEXT":"SEKILAS TENTANG SAYA","THE WAY I THINK":"CARA SAYA BERPIKIR",
+    "BUILT ON":"DIBANGUN DENGAN","LOGIC.":"LOGIKA.","MADE TO":"DIBUAT UNTUK","MATTER.":"BERDAMPAK.",
+    "I’m an Information Technology student at UHAMKA with a strong interest in backend engineering and applied AI.":"Saya mahasiswa Teknologi Informasi di UHAMKA dengan minat kuat pada rekayasa backend dan penerapan AI.",
+    "I enjoy working behind the scenes: shaping data, designing services, and connecting intelligent features to solve practical problems. My experience spans Laravel applications, REST APIs, relational databases, document processing, and RAG-based AI workflows.":"Saya senang mengerjakan bagian di balik layar: mengelola data, merancang layanan, dan menghubungkan fitur cerdas untuk menyelesaikan masalah nyata. Pengalaman saya mencakup aplikasi Laravel, REST API, basis data relasional, pemrosesan dokumen, dan alur kerja AI berbasis RAG.",
+    "I'm currently strengthening my Python and AI engineering foundations while continuing to build products with real users and real constraints in mind.":"Saat ini saya memperkuat dasar Python dan AI Engineering sambil terus membangun produk dengan mempertimbangkan kebutuhan pengguna dan batasan nyata.",
+    "02 / EXPERTISE":"02 / KEAHLIAN","TOOLS & CAPABILITIES":"TOOLS & KEMAMPUAN","WHAT I BRING":"KONTRIBUSI YANG SAYA BAWA","TO THE TABLE.":"UNTUK TIM ANDA.",
+    "A practical toolkit focused on backend systems, data foundations, and AI-powered features.":"Perangkat kerja praktis yang berfokus pada sistem backend, fondasi data, dan fitur berbasis AI.",
+    "AI & DATA":"AI & DATA","AI Integration, Retrieval-Augmented Generation (RAG), document processing, and connecting AI capabilities to application workflows.":"Integrasi AI, Retrieval-Augmented Generation (RAG), pemrosesan dokumen, dan penerapan kemampuan AI ke dalam alur aplikasi.",
+    "BACKEND & API":"BACKEND & API","Building application logic, service layers, API integrations, authentication flows, and backend features.":"Membangun logika aplikasi, lapisan layanan, integrasi API, alur autentikasi, dan fitur backend.",
+    "DATABASE":"BASIS DATA","Relational database design, data modeling, query workflows, and managing application data consistently.":"Merancang basis data relasional, pemodelan data, alur kueri, dan pengelolaan data aplikasi secara konsisten.",
+    "PROGRAMMING":"PEMROGRAMAN","Working with PHP and JavaScript, using TypeScript in modern backend workflows, and actively developing Python skills.":"Menggunakan PHP dan JavaScript, menerapkan TypeScript dalam alur backend modern, serta terus mengembangkan kemampuan Python.",
+    "DEPLOYMENT & TOOLS":"DEPLOYMENT & TOOLS","Deploying and maintaining backend applications, collaborating through version control, and organizing operational data.":"Melakukan deployment dan pemeliharaan aplikasi backend, berkolaborasi melalui version control, serta mengelola data operasional.",
+    "03 / SELECTED WORK":"03 / PROYEK PILIHAN","PROJECTS & CONTRIBUTIONS":"PROYEK & KONTRIBUSI","IDEAS INTO":"MENGUBAH IDE","WORKING SYSTEMS.":"MENJADI SISTEM NYATA.",
+    "A selection of collaborative and independent projects. My contribution is centered on backend development, data, AI integration, and deployment.":"Pilihan proyek kolaboratif dan mandiri. Kontribusi saya berfokus pada pengembangan backend, data, integrasi AI, dan deployment.",
+    "AI CAREER DEVELOPMENT PLATFORM · IN DEVELOPMENT":"PLATFORM PENGEMBANGAN KARIER AI · DALAM PENGEMBANGAN",
+    "A career development platform that uses AI to support competency analysis, personalized learning roadmaps, and career opportunity discovery.":"Platform pengembangan karier yang menggunakan AI untuk mendukung analisis kompetensi, roadmap belajar personal, dan pencarian peluang karier.",
+    "I'm responsible for backend development and deployment, including APIs, data management, document processing, and RAG workflows.":"Saya bertanggung jawab atas pengembangan backend dan deployment, termasuk API, pengelolaan data, pemrosesan dokumen, dan alur kerja RAG.",
+    "AI-BASED COURSE RECOMMENDATION SYSTEM":"SISTEM REKOMENDASI MATA KULIAH BERBASIS AI",
+    "An academic course recommendation system based on student records, transcripts, interests, and course prerequisites.":"Sistem rekomendasi mata kuliah berdasarkan data mahasiswa, transkrip, minat, dan prasyarat mata kuliah.",
+    "I handled backend development and deployment: REST APIs, database management, and recommendation logic. The frontend was developed by another team member.":"Saya menangani pengembangan backend dan deployment: REST API, pengelolaan basis data, dan logika rekomendasi. Frontend dikembangkan oleh anggota tim lainnya.",
+    "WEB-BASED BUSINESS MANAGEMENT APPLICATION":"APLIKASI MANAJEMEN USAHA BERBASIS WEB",
+    "A web-based business management application designed to support day-to-day store operations.":"Aplikasi manajemen usaha berbasis web yang dirancang untuk mendukung operasional toko sehari-hari.",
+    "My contribution includes web development, backend implementation, deployment, and application maintenance.":"Kontribusi saya meliputi pengembangan web, implementasi backend, deployment, dan pemeliharaan aplikasi.",
+    "VIEW REPOSITORY":"LIHAT REPOSITORI","MORE CODE & EXPERIMENTS":"KODE & EKSPERIMEN LAINNYA",
+    "04 / THE JOURNEY":"04 / PERJALANAN","EXPERIENCE · EDUCATION · RECOGNITION":"PENGALAMAN · PENDIDIKAN · PENGHARGAAN",
+    "PROFESSIONAL EXPERIENCE":"PENGALAMAN PROFESIONAL","THE PATH":"PERJALANAN","SO FAR.":"SEJAUH INI.",
+    "Entered and updated university data from different countries using Microsoft Excel, while helping maintain data consistency.":"Memasukkan dan memperbarui data universitas dari berbagai negara menggunakan Microsoft Excel serta membantu menjaga konsistensi data.",
+    "AROUND 1 YEAR":"SEKITAR 1 TAHUN","Served customers, processed sales and payments, and supported store operations with accurate transaction records.":"Melayani pelanggan, memproses penjualan dan pembayaran, serta mendukung operasional toko dengan pencatatan transaksi yang akurat.",
+    "3 MONTHS":"3 BULAN","Supported data entry and management, and helped resolve basic computer and Wi-Fi connectivity issues.":"Mendukung entri dan pengelolaan data serta membantu menangani masalah dasar komputer dan konektivitas Wi-Fi.",
+    "ACADEMIC BACKGROUND":"LATAR BELAKANG PENDIDIKAN","MILESTONES & RECOGNITION":"PENCAPAIAN & PENGHARGAAN","PROGRESS IS":"KEMAJUAN ADALAH","THE PROCESS.":"BAGIAN DARI PROSES.",
+    "Software Application Development category, representing the UHAMKA team.":"Kategori Pengembangan Aplikasi Perangkat Lunak, mewakili tim UHAMKA.",
+    "Participated with Team CodeMu.":"Berpartisipasi bersama Tim CodeMu.","Led a five-member team in a vocational high school coding competition.":"Memimpin tim beranggotakan lima orang dalam kompetisi coding tingkat SMK.",
+    "A CONSTANT PRACTICE":"KEBIASAAN YANG TERUS DIJAGA","LEARN.":"BELAJAR.","BUILD.":"BERKARYA.","REPEAT":"ULANGI",
+    "05 / CONTINUOUS LEARNING":"05 / PEMBELAJARAN BERKELANJUTAN","PROGRAMS · WORKSHOPS · LANGUAGES":"PROGRAM · WORKSHOP · BAHASA",
+    "ALWAYS IN":"SELALU DALAM","PROGRESS.":"PROSES.",
+    "Curiosity is part of the job. These programs and activities have helped broaden my perspective across AI, product design, Web3, and technology.":"Rasa ingin tahu adalah bagian dari proses. Program dan kegiatan ini memperluas wawasan saya dalam AI, desain produk, Web3, dan teknologi.",
+    "06 / CONTACT":"06 / KONTAK","LET'S START A CONVERSATION":"MARI MULAI PERCAKAPAN","OPEN TO OPPORTUNITIES":"TERBUKA UNTUK PELUANG",
+    "LET'S BUILD":"MARI BANGUN","WHAT'S NEXT.":"LANGKAH BERIKUTNYA.",
+    "I'm open to AI Engineering and Backend Development internship opportunities, meaningful collaborations, and conversations about technology.":"Saya terbuka untuk peluang magang AI Engineering dan Backend Development, kolaborasi yang bermakna, serta diskusi seputar teknologi.",
+    "EMAIL MUNGGAR":"EMAIL MUNGGAR","EMAIL":"EMAIL","PHONE":"TELEPON","GITHUB":"GITHUB","LOCATION":"LOKASI",
+    "JAKARTA, INDONESIA":"JAKARTA, INDONESIA","BACK TO TOP":"KEMBALI KE ATAS",
+    "Project details":"Detail proyek","Details":"Detail","View certificate":"Lihat sertifikat",
+    "My contribution":"Kontribusi saya","Technology":"Teknologi","Screenshots":"Tangkapan layar","Demo data":"Data demo",
+    "Date":"Tanggal","Competition":"Kompetisi","Result":"Hasil","Project":"Proyek","Event":"Acara","Team":"Tim","Role":"Peran","Team size":"Ukuran tim","Level":"Tingkat",
+    "Program":"Program","Topic":"Topik","Year":"Tahun","Topics":"Topik","Tools":"Tools","Competency score":"Skor kompetensi","Track":"Bidang","Organizer":"Penyelenggara","Host":"Tuan rumah","Focus":"Fokus","Duration":"Durasi",
+    "PUBLIC PREVIEW / WATERMARKED COPY":"PRATINJAU PUBLIK / SALINAN BER-WATERMARK",
+    "PARTICIPATION CERTIFICATE / WATERMARKED COPY":"SERTIFIKAT PARTISIPASI / SALINAN BER-WATERMARK",
+    "BOOTCAMP COMPETENCY OUTCOMES / WATERMARKED COPY":"HASIL KOMPETENSI BOOTCAMP / SALINAN BER-WATERMARK",
+    "WEBINAR CERTIFICATE / WATERMARKED COPY":"SERTIFIKAT WEBINAR / SALINAN BER-WATERMARK",
+    "FLUENT":"FASIH","INTERMEDIATE":"MENENGAH",
+    "MUNGGAR.FAJARM@UHAMKA.AC.ID":"MUNGGAR.FAJARM@UHAMKA.AC.ID"
+  };
+  const applyLanguage = (language) => {
+    const lang = language === "id" ? "id" : "en";
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.language = lang;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const original = node.nodeValue;
+      if (!original.trim()) return;
+      let translated = original;
+      Object.entries(translations).forEach(([english, indonesian]) => {
+        if (lang === "id") translated = translated.split(english).join(indonesian);
+        else translated = translated.split(indonesian).join(english);
+      });
+      if (translated !== original) node.nodeValue = translated;
+    });
+    document.querySelectorAll("[aria-label], [title], img[alt]").forEach((element) => {
+      ["aria-label", "title", "alt"].forEach((attribute) => {
+        const value = element.getAttribute(attribute);
+        if (!value) return;
+        let translated = value;
+        Object.entries(translations).forEach(([english, indonesian]) => {
+          if (lang === "id") translated = translated.split(english).join(indonesian);
+          else translated = translated.split(indonesian).join(english);
+        });
+        if (translated !== value) element.setAttribute(attribute, translated);
+      });
+    });
+    if (languageLabel) languageLabel.textContent = lang.toUpperCase();
+    languageToggle?.setAttribute("aria-pressed", String(lang === "id"));
+    try { localStorage.setItem("portfolio-language", lang); } catch (_) {}
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = lang === "id"
+      ? "Portofolio Munggar Fajar Muharram - AI Engineering dan Backend Development."
+      : "Munggar Fajar Muharram - AI Engineering and Backend Development portfolio.";
+  };
+  const detectLanguage = () => {
+    const stored = (() => { try { return localStorage.getItem("portfolio-language"); } catch (_) { return null; } })();
+    if (stored === "id" || stored === "en") return stored;
+    const locale = (navigator.languages?.[0] || navigator.language || "").toLowerCase();
+    const timezone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) { return ""; } })();
+    return locale.startsWith("id") || timezone === "Asia/Jakarta" ? "id" : "en";
+  };
+  languageToggle?.addEventListener("click", () => {
+    applyLanguage(document.documentElement.lang === "id" ? "en" : "id");
+  });
+  applyLanguage(detectLanguage());
+
   // Render every icon from the same official Lucide source.
   const renderIcons = () => {
     if (window.lucide?.createIcons) {
