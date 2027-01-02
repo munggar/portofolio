@@ -689,3 +689,25 @@ body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button 
   .cursor-dot, .cursor-ring { display: none !important; }
   .scroll-progress { display: none; }
 }
+
+/* Compact language selector in the primary navigation header. */
+.language-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 48px; min-height: 38px; padding: 0 10px;
+  border: 1px solid rgba(255,237,215,.22); border-radius: 2px;
+  background: rgba(255,237,215,.035); color: var(--cream);
+  font: 500 10px/1 var(--mono); letter-spacing: .1em; cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.language-toggle:hover, .language-toggle:focus-visible {
+  color: var(--ember); border-color: var(--ember); background: rgba(220,80,0,.08);
+}
+.language-toggle > span:last-child { color: var(--ember); font-size: 13px; }
+@media (max-width: 1050px) {
+  .language-toggle { min-width: 44px; padding-inline: 8px; }
+}
+@media (max-width: 720px) {
+  .site-header { grid-template-columns: 1fr auto auto; }
+  .language-toggle { grid-column: 2; grid-row: 1; margin-right: 5px; min-height: 40px; }
+  .site-header .menu-toggle { grid-column: 3; grid-row: 1; }
+}
