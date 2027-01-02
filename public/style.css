@@ -711,3 +711,173 @@ body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button 
   .language-toggle { grid-column: 2; grid-row: 1; margin-right: 5px; min-height: 40px; }
   .site-header .menu-toggle { grid-column: 3; grid-row: 1; }
 }
+
+
+/* -------------------------------------------------------------------------
+   Unified motion system
+   Keep interactions consistent across navigation, cards, controls and dialogs.
+   ------------------------------------------------------------------------- */
+:root {
+  --motion-fast: 280ms;
+  --motion-base: 420ms;
+  --motion-slow: 620ms;
+  --ease-smooth: cubic-bezier(.22, 1, .36, 1);
+  --ease-standard: cubic-bezier(.2, .75, .25, 1);
+  --ease-soft-inout: cubic-bezier(.65, 0, .35, 1);
+}
+.skip-link {
+  transition: transform var(--motion-base) var(--ease-smooth);
+}
+.site-header {
+  transition:
+    background var(--motion-slow) var(--ease-standard),
+    border-color var(--motion-slow) var(--ease-standard),
+    box-shadow var(--motion-slow) var(--ease-standard),
+    backdrop-filter var(--motion-slow) var(--ease-standard);
+}
+.nav-link {
+  transition: color var(--motion-base) var(--ease-smooth);
+}
+.nav-link::after {
+  transition: right var(--motion-slow) var(--ease-smooth);
+}
+.button {
+  transition:
+    transform var(--motion-base) var(--ease-smooth),
+    color var(--motion-base) var(--ease-smooth),
+    background-color var(--motion-base) var(--ease-smooth),
+    border-color var(--motion-base) var(--ease-smooth),
+    box-shadow var(--motion-base) var(--ease-smooth);
+}
+.project-link, .all-projects-link a {
+  transition:
+    color var(--motion-base) var(--ease-smooth),
+    border-color var(--motion-base) var(--ease-smooth),
+    gap var(--motion-base) var(--ease-smooth),
+    opacity var(--motion-base) var(--ease-smooth);
+}
+.expertise-card, .project-card, .timeline-item, .recognition-item, .learning-card {
+  transition:
+    background-color var(--motion-base) var(--ease-smooth),
+    border-color var(--motion-base) var(--ease-smooth),
+    color var(--motion-base) var(--ease-smooth),
+    box-shadow var(--motion-slow) var(--ease-smooth);
+}
+.timeline-item h3, .recognition-item h3, .project-title, .card-symbol {
+  transition:
+    color var(--motion-base) var(--ease-smooth),
+    opacity var(--motion-base) var(--ease-smooth);
+}
+.contact-details > a strong, .back-top, .detail-close, .detail-gallery a {
+  transition:
+    color var(--motion-base) var(--ease-smooth),
+    opacity var(--motion-base) var(--ease-smooth),
+    transform var(--motion-base) var(--ease-smooth);
+}
+.language-toggle {
+  transition:
+    color var(--motion-base) var(--ease-smooth),
+    border-color var(--motion-base) var(--ease-smooth),
+    background-color var(--motion-base) var(--ease-smooth),
+    transform var(--motion-base) var(--ease-smooth);
+}
+.scroll-line::after {
+  animation-duration: 2.3s;
+  animation-timing-function: var(--ease-soft-inout);
+}
+.detail-dialog[open]:not(.is-closing) {
+  animation-duration: .62s;
+  animation-timing-function: var(--ease-smooth);
+}
+.detail-dialog.is-closing {
+  animation-duration: .48s;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+.detail-dialog[open]::backdrop {
+  animation-duration: .56s;
+  animation-timing-function: var(--ease-standard);
+}
+.detail-dialog.is-closing::backdrop {
+  animation-duration: .46s;
+  animation-timing-function: var(--ease-standard);
+}
+.detail-dialog.is-opening .detail-toolbar,
+.detail-dialog.is-opening .detail-body > * {
+  animation-duration: .58s;
+  animation-timing-function: var(--ease-smooth);
+}
+
+@media (max-width: 720px) {
+  .menu-toggle span {
+    transition: transform var(--motion-base) var(--ease-smooth), background-color var(--motion-base) var(--ease-smooth);
+  }
+  .menu-backdrop {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--motion-slow) var(--ease-standard),
+      visibility 0s linear var(--motion-slow);
+  }
+  .menu-open .menu-backdrop {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--motion-slow) var(--ease-standard),
+      visibility 0s linear 0s;
+  }
+  .site-header .site-nav {
+    display: block;
+    min-height: 0;
+    max-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-color: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -10px, 0);
+    transition:
+      max-height var(--motion-slow) var(--ease-smooth),
+      padding var(--motion-base) var(--ease-smooth),
+      border-color var(--motion-base) var(--ease-smooth),
+      opacity var(--motion-base) var(--ease-smooth),
+      transform var(--motion-slow) var(--ease-smooth),
+      visibility 0s linear var(--motion-slow);
+  }
+  .menu-open .site-header .site-nav {
+    display: block;
+    max-height: calc(100vh - 66px);
+    max-height: calc(100dvh - 66px);
+    padding-top: 8px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    border-top-color: rgba(255,237,215,.14);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    transition:
+      max-height var(--motion-slow) var(--ease-smooth),
+      padding var(--motion-base) var(--ease-smooth),
+      border-color var(--motion-base) var(--ease-smooth),
+      opacity var(--motion-base) var(--ease-smooth),
+      transform var(--motion-slow) var(--ease-smooth),
+      visibility 0s linear 0s;
+  }
+  .menu-open main, .menu-open .site-footer {
+    filter: blur(8px) saturate(.75);
+  }
+  main, .site-footer {
+    transition: filter var(--motion-slow) var(--ease-standard);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line::after {
+    animation-duration: .01ms !important;
+  }
+}
