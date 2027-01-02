@@ -75,44 +75,142 @@
     "FLUENT":"FASIH","INTERMEDIATE":"MENENGAH",
     "MUNGGAR.FAJARM@UHAMKA.AC.ID":"MUNGGAR.FAJARM@UHAMKA.AC.ID"
   };
-  const applyLanguage = (language) => {
+  const translationEntries = Object.entries(translations);
+  let languageScrambleFrame = 0;
+  let activeScrambleRecords = [];
+
+  // Animate only the text nodes whose language actually changes. Each node
+  // keeps its final translated value and resolves from scrambled glyphs.
+  const runTextScramble = (records) => {
+    if (!records.length || reducedMotion) {
+      records.forEach(({ node, target }) => { node.nodeValue = target; });
+      return;
+    }
+
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&*+?";
+    activeScrambleRecords = records;
+    const startedAt = performance.now();
+    const totalSpan = Math.min(180, records.length * 1.1);
+    const frame = (now) => {
+      const elapsed = now - startedAt;
+      let pending = false;
+
+      records.forEach((record, recordIndex) => {
+        const localTime = elapsed - recordIndex * 1.1;
+        if (localTime <= 0) {
+          pending = true;
+          return;
+        }
+
+        const progress = Math.min(1, localTime / record.duration);
+        const eased = 1 - Math.pow(1 - progress, 2.4);
+        const chars = record.targetChars;
+        const revealCount = Math.floor(eased * chars.length);
+        let output = "";
+
+        for (let i = 0; i < chars.length; i++) {
+          const character = chars[i];
+          if (i < revealCount || !/[\\p{L}\\p{N}]/u.test(character)) {
+            output += character;
+          } else {
+            output += alphabet[Math.floor(Math.random() * alphabet.length)];
+          }
+        }
+
+        record.node.nodeValue = output;
+        if (progress < 1) pending = true;
+        else record.node.nodeValue = record.target;
+      });
+
+      if (pending) {
+        languageScrambleFrame = requestAnimationFrame(frame);
+      } else {
+        languageScrambleFrame = 0;
+        activeScrambleRecords = [];
+      }
+    };
+
+    languageScrambleFrame = requestAnimationFrame(frame);
+  };
+
+  const applyLanguage = (language, animate = false) => {
     const lang = language === "id" ? "id" : "en";
+
+    // Finish any previous transition before calculating the next target.
+    if (languageScrambleFrame) {
+      cancelAnimationFrame(languageScrambleFrame);
+      activeScrambleRecords.forEach(({ node, target }) => { node.nodeValue = target; });
+      languageScrambleFrame = 0;
+      activeScrambleRecords = [];
+    }
+
     document.documentElement.lang = lang;
     document.documentElement.dataset.language = lang;
-    document.title = lang === "id" ? "Munggar Fajar Muharram - AI Engineer / Backend Developer" : "Munggar Fajar Muharram - AI Engineer / Backend Developer";
+    document.title = "Munggar Fajar Muharram - AI Engineer / Backend Developer";
+
+    const changedText = [];
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach((node) => {
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
       const original = node.nodeValue;
-      if (!original.trim()) return;
+      if (!original.trim()) continue;
+
       let translated = original;
-      Object.entries(translations).forEach(([english, indonesian]) => {
+      translationEntries.forEach(([english, indonesian]) => {
         if (lang === "id") translated = translated.split(english).join(indonesian);
         else translated = translated.split(indonesian).join(english);
       });
-      if (translated !== original) node.nodeValue = translated;
-    });
+
+      if (translated !== original) {
+        if (animate && !reducedMotion) {
+          const targetChars = Array.from(translated);
+          node.nodeValue = targetChars.map((character) =>
+            /[\\p{L}\\p{N}]/u.test(character)
+              ? alphabetScrambleCharacter()
+              : character
+          ).join("");
+          changedText.push({
+            node,
+            target: translated,
+            targetChars,
+            duration: Math.min(760, Math.max(380, 360 + targetChars.length * 5))
+          });
+        } else {
+          node.nodeValue = translated;
+        }
+      }
+    }
+
     document.querySelectorAll("[aria-label], [title], img[alt], [data-detail], [data-button-label]").forEach((element) => {
       ["aria-label", "title", "alt", "data-detail", "data-button-label"].forEach((attribute) => {
         const value = element.getAttribute(attribute);
         if (!value) return;
         let translated = value;
-        Object.entries(translations).forEach(([english, indonesian]) => {
+        translationEntries.forEach(([english, indonesian]) => {
           if (lang === "id") translated = translated.split(english).join(indonesian);
           else translated = translated.split(indonesian).join(english);
         });
         if (translated !== value) element.setAttribute(attribute, translated);
       });
     });
+
     if (languageLabel) languageLabel.textContent = lang.toUpperCase();
     languageToggle?.setAttribute("aria-pressed", String(lang === "id"));
     try { localStorage.setItem("portfolio-language", lang); } catch (_) {}
+
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = lang === "id"
       ? "Portofolio Munggar Fajar Muharram - AI Engineering dan Backend Development."
       : "Munggar Fajar Muharram - AI Engineering and Backend Development portfolio.";
+
+    if (animate) runTextScramble(changedText);
   };
+
+  // A reusable glyph helper keeps the initial scramble state lightweight.
+  function alphabetScrambleCharacter() {
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&*+?";
+    return alphabet[Math.floor(Math.random() * alphabet.length)];
+  }
   const detectLanguage = () => {
     const stored = (() => { try { return localStorage.getItem("portfolio-language"); } catch (_) { return null; } })();
     if (stored === "id" || stored === "en") return stored;
@@ -121,7 +219,7 @@
     return locale.startsWith("id") || timezone === "Asia/Jakarta" ? "id" : "en";
   };
   languageToggle?.addEventListener("click", () => {
-    applyLanguage(document.documentElement.lang === "id" ? "en" : "id");
+    applyLanguage(document.documentElement.lang === "id" ? "en" : "id", true);
   });
   applyLanguage(detectLanguage());
 
