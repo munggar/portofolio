@@ -101,7 +101,7 @@ img { display: block; max-width: 100%; }
 .button-primary { background: var(--bark); border-color: var(--bark); }
 .button-outline { background: transparent; color: var(--cream); }
 .hero-bottom-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 45px; padding-top: 13px; border-top: var(--line); color: var(--muted); }
-.hero-portrait { width: min(100%, 420px); justify-self: end; margin: 0; }
+.hero-portrait { width: min(100%, 360px); justify-self: end; margin: 0; }
 .portrait-top, .portrait-caption { display: flex; justify-content: space-between; gap: 15px; color: var(--muted); }
 .portrait-top { padding-bottom: 11px; }
 .portrait-frame {
@@ -605,7 +605,7 @@ html.detail-open, .detail-open body { overflow: hidden; overscroll-behavior: non
   .hero-lead { margin-top: 23px; font-size: clamp(20px,5vw,26px); }
   .hero-support { font-size: 12px; }
   .hero-bottom-meta { margin-top: 30px; font-size: 7px; }
-  .hero-portrait { width: min(83%,420px); justify-self: center; }
+  .hero-portrait { width: min(76%,360px); justify-self: center; }
   .portrait-frame { box-shadow: none; }
   .section-label { font-size: 7px; }
   .about-grid { grid-template-columns: 1fr; gap: 34px; padding-top: 42px; }
@@ -654,7 +654,7 @@ html.detail-open, .detail-open body { overflow: hidden; overscroll-behavior: non
 @media (max-width: 390px) {
   .hero-title { font-size: min(55px, 15.2vw); }
   .hero-kicker { gap: 8px; font-size: 6px; }
-  .hero-portrait { width: 92%; }
+  .hero-portrait { width: 86%; }
   .learning-grid { grid-template-columns: 1fr; }
   .learning-card { min-height: 135px; }
   .timeline-item, .education-row, .recognition-item { grid-template-columns: 68px minmax(0,1fr); gap: 9px; }
