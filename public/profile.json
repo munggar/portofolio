@@ -1,6 +1,6 @@
 {
   "name": "Munggar Fajar Muharram",
-  "title": "AI Engineer Intern | Backend Development",
+  "title": "AI Engineer | Backend Developer",
   "about": "Mahasiswa Sistem Teknologi Informasi UHAMKA dengan IPK 3,57 yang berfokus pada AI Engineering dan Backend Development. Berpengalaman mengembangkan backend aplikasi kolaboratif, REST API, database relasional, integrasi layanan AI, alur kerja RAG, dan deployment.",
   "skills": [
     "AI Integration",
@@ -27,21 +27,39 @@
       "name": "SkillBridge AI",
       "desc": "AI Career Development Platform untuk analisis kompetensi, roadmap pembelajaran, dan penemuan peluang karier.",
       "role": "Bertanggung jawab atas keseluruhan pengembangan backend dan deployment dalam tim.",
-      "tech": ["Supabase", "PostgreSQL", "TypeScript", "Deno Edge Functions", "AI Integration", "RAG"],
+      "tech": [
+        "Supabase",
+        "PostgreSQL",
+        "TypeScript",
+        "Deno Edge Functions",
+        "AI Integration",
+        "RAG"
+      ],
       "link": "https://github.com/munggar/skillBridge-ai"
     },
     {
       "name": "CourseRecom",
       "desc": "AI-Based Course Recommendation System berdasarkan data akademik, KHS, minat, dan prasyarat mata kuliah.",
       "role": "Bertanggung jawab atas seluruh pengembangan backend dan deployment; frontend dikembangkan anggota tim lain.",
-      "tech": ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "REST API"],
+      "tech": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "REST API"
+      ],
       "link": "https://github.com/munggar/CourseRecom"
     },
     {
       "name": "WarungPintar",
       "desc": "Web-Based Business Management Application.",
       "role": "Pengembangan web, backend, dan deployment.",
-      "tech": ["JavaScript", "PWA", "IndexedDB", "Supabase"],
+      "tech": [
+        "JavaScript",
+        "PWA",
+        "IndexedDB",
+        "Supabase"
+      ],
       "link": "https://github.com/munggar/WarungPintar"
     }
   ],
