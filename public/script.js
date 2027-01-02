@@ -116,7 +116,7 @@
       button.type = "button";
       button.className = "detail-trigger";
       button.dataset.cursor = "VIEW";
-      button.textContent = projectHeading ? "Project details" : "Details";
+      button.textContent = projectHeading ? "Project details" : (template.dataset.buttonLabel || "Details");
       button.setAttribute("aria-label", button.textContent + " for " + name);
       button.setAttribute("aria-haspopup", "dialog");
       button.setAttribute("aria-controls", dialog.id);
